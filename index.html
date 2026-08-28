@@ -54,6 +54,10 @@
           <i class="fa-solid fa-building-columns nav-icon"></i>
           <span class="nav-text">الخدمات الجامعية</span>
         </button>
+        <button class="nav-item" data-view="faculty">
+          <i class="fa-solid fa-user-tie nav-icon"></i>
+          <span class="nav-text">دليل التواصل والدكاترة</span>
+        </button>
       </nav>
 
       <div class="sidebar-footer-links">
@@ -461,6 +465,33 @@
                   <span class="detail-desc">أ. أحمد القرا </span>
                 </div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- View 5: Faculty & Specialization Contacts -->
+        <section class="view-section" id="view-faculty">
+          <div class="section-header">
+            <h2 class="section-title"><i class="fa-solid fa-user-tie"></i> دليل التواصل والدكاترة</h2>
+            <p class="section-description">أرقام الهيئة الأكاديمية الخاصة بتخصص هندسة النظم الذكية والحاسوب</p>
+          </div>
+
+          <div class="faculty-search-panel">
+            <div class="faculty-search-box">
+              <i class="fa-solid fa-magnifying-glass search-icon"></i>
+              <input type="search" id="facultySearchInput" class="toolbar-search" placeholder="ابحث باسم الدكتور أو المهندس..." autocomplete="off" aria-label="البحث في الهيئة الأكاديمية">
+              <button type="button" class="clear-search-btn" id="clearFacultySearchBtn" aria-label="مسح البحث" style="display: none;">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+              <div class="faculty-search-suggestions" id="facultySearchSuggestions" role="listbox" aria-label="اقتراحات البحث"></div>
+            </div>
+            <span class="faculty-results-count" id="facultyResultsCount"></span>
+          </div>
+
+          <div class="faculty-grid" id="facultyGrid">
+            <div class="loading-state">
+              <div class="spinner"></div>
+              <p>جاري تحميل بيانات الهيئة الأكاديمية...</p>
             </div>
           </div>
         </section>
