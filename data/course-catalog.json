@@ -1,0 +1,470 @@
+[
+  {
+    "code": "ITCS1313",
+    "name": "رياضيات منفصلة",
+    "hours": 3,
+    "levelKey": "level1",
+    "levelName": "المستوى الأول (السنة الأولى)",
+    "semesterKey": "sem1",
+    "semesterName": "الفصل الدراسي الأول"
+  },
+  {
+    "code": "ARAB1206",
+    "name": "اللغة العربية 1",
+    "hours": 2,
+    "levelKey": "level1",
+    "levelName": "المستوى الأول (السنة الأولى)",
+    "semesterKey": "sem1",
+    "semesterName": "الفصل الدراسي الأول"
+  },
+  {
+    "code": "ENGS1202",
+    "name": "الرسم الهندسي",
+    "hours": 2,
+    "levelKey": "level1",
+    "levelName": "المستوى الأول (السنة الأولى)",
+    "semesterKey": "sem1",
+    "semesterName": "الفصل الدراسي الأول"
+  },
+  {
+    "code": "ITCS1312",
+    "name": "أساسيات البرمجة",
+    "hours": 3,
+    "levelKey": "level1",
+    "levelName": "المستوى الأول (السنة الأولى)",
+    "semesterKey": "sem1",
+    "semesterName": "الفصل الدراسي الأول"
+  },
+  {
+    "code": "MATH1411",
+    "name": "تفاضل وتكامل 1",
+    "hours": 4,
+    "levelKey": "level1",
+    "levelName": "المستوى الأول (السنة الأولى)",
+    "semesterKey": "sem1",
+    "semesterName": "الفصل الدراسي الأول"
+  },
+  {
+    "code": "PHYS1301",
+    "name": "فيزياء للهندسة",
+    "hours": 3,
+    "levelKey": "level1",
+    "levelName": "المستوى الأول (السنة الأولى)",
+    "semesterKey": "sem1",
+    "semesterName": "الفصل الدراسي الأول"
+  },
+  {
+    "code": "ENGS1305",
+    "name": "تصميم المنطق الرقمي",
+    "hours": 3,
+    "levelKey": "level1",
+    "levelName": "المستوى الأول (السنة الأولى)",
+    "semesterKey": "sem2",
+    "semesterName": "الفصل الدراسي الثاني"
+  },
+  {
+    "code": "ENGS2302",
+    "name": "دوائر كهربائية",
+    "hours": 3,
+    "levelKey": "level1",
+    "levelName": "المستوى الأول (السنة الأولى)",
+    "semesterKey": "sem2",
+    "semesterName": "الفصل الدراسي الثاني"
+  },
+  {
+    "code": "ITCS1315",
+    "name": "لغة برمجة 1",
+    "hours": 3,
+    "levelKey": "level1",
+    "levelName": "المستوى الأول (السنة الأولى)",
+    "semesterKey": "sem2",
+    "semesterName": "الفصل الدراسي الثاني"
+  },
+  {
+    "code": "ENGL1207",
+    "name": "اللغة الانجليزية 1",
+    "hours": 2,
+    "levelKey": "level1",
+    "levelName": "المستوى الأول (السنة الأولى)",
+    "semesterKey": "sem2",
+    "semesterName": "الفصل الدراسي الثاني"
+  },
+  {
+    "code": "CHEM1304",
+    "name": "كيمياء للهندسة",
+    "hours": 3,
+    "levelKey": "level1",
+    "levelName": "المستوى الأول (السنة الأولى)",
+    "semesterKey": "sem2",
+    "semesterName": "الفصل الدراسي الثاني"
+  },
+  {
+    "code": "MATH1412",
+    "name": "تفاضل وتكامل 2",
+    "hours": 4,
+    "levelKey": "level1",
+    "levelName": "المستوى الأول (السنة الأولى)",
+    "semesterKey": "sem2",
+    "semesterName": "الفصل الدراسي الثاني"
+  },
+  {
+    "code": "ENGS1303",
+    "name": "دوائر إلكترونية",
+    "hours": 3,
+    "levelKey": "level2",
+    "levelName": "المستوى الثاني (السنة الثانية)",
+    "semesterKey": "sem1",
+    "semesterName": "الفصل الدراسي الأول"
+  },
+  {
+    "code": "ENGS2301",
+    "name": "رياضيات للهندسة",
+    "hours": 3,
+    "levelKey": "level2",
+    "levelName": "المستوى الثاني (السنة الثانية)",
+    "semesterKey": "sem1",
+    "semesterName": "الفصل الدراسي الأول"
+  },
+  {
+    "code": "ENGS2303",
+    "name": "لغة برمجة متقدمة",
+    "hours": 3,
+    "levelKey": "level2",
+    "levelName": "المستوى الثاني (السنة الثانية)",
+    "semesterKey": "sem1",
+    "semesterName": "الفصل الدراسي الأول"
+  },
+  {
+    "code": "ENGS2305",
+    "name": "تنظيم وعمارة الحاسوب",
+    "hours": 3,
+    "levelKey": "level2",
+    "levelName": "المستوى الثاني (السنة الثانية)",
+    "semesterKey": "sem1",
+    "semesterName": "الفصل الدراسي الأول"
+  },
+  {
+    "code": "ITCS2321",
+    "name": "تراكيب البيانات وتحليل الخوارزميات",
+    "hours": 3,
+    "levelKey": "level2",
+    "levelName": "المستوى الثاني (السنة الثانية)",
+    "semesterKey": "sem1",
+    "semesterName": "الفصل الدراسي الأول"
+  },
+  {
+    "code": "HIST1201",
+    "name": "القضية الفلسطينية",
+    "hours": 2,
+    "levelKey": "level2",
+    "levelName": "المستوى الثاني (السنة الثانية)",
+    "semesterKey": "sem1",
+    "semesterName": "الفصل الدراسي الأول"
+  },
+  {
+    "code": "ENGS2304",
+    "name": "دوائر كهربائية وإلكترونية متقدمة",
+    "hours": 3,
+    "levelKey": "level2",
+    "levelName": "المستوى الثاني (السنة الثانية)",
+    "semesterKey": "sem2",
+    "semesterName": "الفصل الدراسي الثاني"
+  },
+  {
+    "code": "ENGS2306",
+    "name": "نظم التشغيل للأنظمة الذكية",
+    "hours": 3,
+    "levelKey": "level2",
+    "levelName": "المستوى الثاني (السنة الثانية)",
+    "semesterKey": "sem2",
+    "semesterName": "الفصل الدراسي الثاني"
+  },
+  {
+    "code": "ENGS2307",
+    "name": "الذكاء الاصطناعي",
+    "hours": 3,
+    "levelKey": "level2",
+    "levelName": "المستوى الثاني (السنة الثانية)",
+    "semesterKey": "sem2",
+    "semesterName": "الفصل الدراسي الثاني"
+  },
+  {
+    "code": "ENGS2308",
+    "name": "علم البيانات",
+    "hours": 3,
+    "levelKey": "level2",
+    "levelName": "المستوى الثاني (السنة الثانية)",
+    "semesterKey": "sem2",
+    "semesterName": "الفصل الدراسي الثاني"
+  },
+  {
+    "code": "ITCS2322",
+    "name": "نظم قواعد البيانات",
+    "hours": 3,
+    "levelKey": "level2",
+    "levelName": "المستوى الثاني (السنة الثانية)",
+    "semesterKey": "sem2",
+    "semesterName": "الفصل الدراسي الثاني"
+  },
+  {
+    "code": "ISLM1201",
+    "name": "القرآن الكريم",
+    "hours": 2,
+    "levelKey": "level2",
+    "levelName": "المستوى الثاني (السنة الثانية)",
+    "semesterKey": "sem2",
+    "semesterName": "الفصل الدراسي الثاني"
+  },
+  {
+    "code": "MATH2305",
+    "name": "نظرية الاحصاء والاحتمالات",
+    "hours": 3,
+    "levelKey": "level2",
+    "levelName": "المستوى الثاني (السنة الثانية)",
+    "semesterKey": "sem2",
+    "semesterName": "الفصل الدراسي الثاني"
+  },
+  {
+    "code": "ENGS3302",
+    "name": "معالجة الأنماط",
+    "hours": 3,
+    "levelKey": "level3",
+    "levelName": "المستوى الثالث (السنة الثالثة)",
+    "semesterKey": "sem1",
+    "semesterName": "الفصل الدراسي الأول"
+  },
+  {
+    "code": "ENGS3304",
+    "name": "برمجة وتطوير الويب 1",
+    "hours": 3,
+    "levelKey": "level3",
+    "levelName": "المستوى الثالث (السنة الثالثة)",
+    "semesterKey": "sem1",
+    "semesterName": "الفصل الدراسي الأول"
+  },
+  {
+    "code": "ENGS3307",
+    "name": "هندسة برمجيات",
+    "hours": 3,
+    "levelKey": "level3",
+    "levelName": "المستوى الثالث (السنة الثالثة)",
+    "semesterKey": "sem1",
+    "semesterName": "الفصل الدراسي الأول"
+  },
+  {
+    "code": "ENGS3308",
+    "name": "أنظمة الاتصالات والاشارات الرقمية",
+    "hours": 3,
+    "levelKey": "level3",
+    "levelName": "المستوى الثالث (السنة الثالثة)",
+    "semesterKey": "sem1",
+    "semesterName": "الفصل الدراسي الأول"
+  },
+  {
+    "code": "ITNM2312",
+    "name": "شبكات الحاسوب وتراسل البيانات",
+    "hours": 3,
+    "levelKey": "level3",
+    "levelName": "المستوى الثالث (السنة الثالثة)",
+    "semesterKey": "sem1",
+    "semesterName": "الفصل الدراسي الأول"
+  },
+  {
+    "code": "ENGS3316",
+    "name": "برمجة وتطوير الويب 2",
+    "hours": 3,
+    "levelKey": "level3",
+    "levelName": "المستوى الثالث (السنة الثالثة)",
+    "semesterKey": "sem1",
+    "semesterName": "الفصل الدراسي الأول"
+  },
+  {
+    "code": "ISLM1204",
+    "name": "العقيدة الاسلامية",
+    "hours": 2,
+    "levelKey": "level3",
+    "levelName": "المستوى الثالث (السنة الثالثة)",
+    "semesterKey": "sem1",
+    "semesterName": "الفصل الدراسي الأول"
+  },
+  {
+    "code": "ENGS3200",
+    "name": "التدريب ميداني",
+    "hours": 2,
+    "levelKey": "level3",
+    "levelName": "المستوى الثالث (السنة الثالثة)",
+    "semesterKey": "sem2",
+    "semesterName": "الفصل الدراسي الثاني"
+  },
+  {
+    "code": "ENGS3301",
+    "name": "برمجة الهواتف الذكية 1",
+    "hours": 3,
+    "levelKey": "level3",
+    "levelName": "المستوى الثالث (السنة الثالثة)",
+    "semesterKey": "sem2",
+    "semesterName": "الفصل الدراسي الثاني"
+  },
+  {
+    "code": "ENGS3303",
+    "name": "التعلم الآلي",
+    "hours": 3,
+    "levelKey": "level3",
+    "levelName": "المستوى الثالث (السنة الثالثة)",
+    "semesterKey": "sem2",
+    "semesterName": "الفصل الدراسي الثاني"
+  },
+  {
+    "code": "ENGS3305",
+    "name": "الاتصالات اللاسلكية",
+    "hours": 3,
+    "levelKey": "level3",
+    "levelName": "المستوى الثالث (السنة الثالثة)",
+    "semesterKey": "sem2",
+    "semesterName": "الفصل الدراسي الثاني"
+  },
+  {
+    "code": "ENGS3306",
+    "name": "أنظمة التحكم الآلي",
+    "hours": 3,
+    "levelKey": "level3",
+    "levelName": "المستوى الثالث (السنة الثالثة)",
+    "semesterKey": "sem2",
+    "semesterName": "الفصل الدراسي الثاني"
+  },
+  {
+    "code": "ITNM3319",
+    "name": "أمن البيانات والانظمة المحوسبة",
+    "hours": 3,
+    "levelKey": "level3",
+    "levelName": "المستوى الثالث (السنة الثالثة)",
+    "semesterKey": "sem2",
+    "semesterName": "الفصل الدراسي الثاني"
+  },
+  {
+    "code": "ENGS3315",
+    "name": "برمجة الهواتف الذكية 2",
+    "hours": 3,
+    "levelKey": "level3",
+    "levelName": "المستوى الثالث (السنة الثالثة)",
+    "semesterKey": "sem2",
+    "semesterName": "الفصل الدراسي الثاني"
+  },
+  {
+    "code": "ITCS1201",
+    "name": "الحاسوب والإنترنت",
+    "hours": 2,
+    "levelKey": "level3",
+    "levelName": "المستوى الثالث (السنة الثالثة)",
+    "semesterKey": "sem2",
+    "semesterName": "الفصل الدراسي الثاني"
+  },
+  {
+    "code": "ENGS4305",
+    "name": "برمجة الأنظمة المتضمنة",
+    "hours": 3,
+    "levelKey": "level4",
+    "levelName": "المستوى الرابع (السنة الرابعة)",
+    "semesterKey": "sem1",
+    "semesterName": "الفصل الدراسي الأول"
+  },
+  {
+    "code": "ENGS4315",
+    "name": "التعلم العميق",
+    "hours": 3,
+    "levelKey": "level4",
+    "levelName": "المستوى الرابع (السنة الرابعة)",
+    "semesterKey": "sem1",
+    "semesterName": "الفصل الدراسي الأول"
+  },
+  {
+    "code": "ENGS4323",
+    "name": "مشروع التخرج 1",
+    "hours": 3,
+    "levelKey": "level4",
+    "levelName": "المستوى الرابع (السنة الرابعة)",
+    "semesterKey": "sem1",
+    "semesterName": "الفصل الدراسي الأول"
+  },
+  {
+    "code": "ENGS4318",
+    "name": "معالجة اللغات الطبيعية",
+    "hours": 3,
+    "levelKey": "level4",
+    "levelName": "المستوى الرابع (السنة الرابعة)",
+    "semesterKey": "sem1",
+    "semesterName": "الفصل الدراسي الأول"
+  },
+  {
+    "code": "ENGS4325",
+    "name": "انترنت الأشياء",
+    "hours": 3,
+    "levelKey": "level4",
+    "levelName": "المستوى الرابع (السنة الرابعة)",
+    "semesterKey": "sem1",
+    "semesterName": "الفصل الدراسي الأول"
+  },
+  {
+    "code": "ITNM4313",
+    "name": "الأنظمة الموزعة والسحابية",
+    "hours": 3,
+    "levelKey": "level4",
+    "levelName": "المستوى الرابع (السنة الرابعة)",
+    "semesterKey": "sem1",
+    "semesterName": "الفصل الدراسي الأول"
+  },
+  {
+    "code": "ITNM4321",
+    "name": "الأمن السيبراني",
+    "hours": 3,
+    "levelKey": "level4",
+    "levelName": "المستوى الرابع (السنة الرابعة)",
+    "semesterKey": "sem1",
+    "semesterName": "الفصل الدراسي الأول"
+  },
+  {
+    "code": "ENGS4207",
+    "name": "ريادة الأعمال الهندسية",
+    "hours": 2,
+    "levelKey": "level4",
+    "levelName": "المستوى الرابع (السنة الرابعة)",
+    "semesterKey": "sem2",
+    "semesterName": "الفصل الدراسي الثاني"
+  },
+  {
+    "code": "ENGS4316",
+    "name": "تنقيب البيانات وتحليلها",
+    "hours": 3,
+    "levelKey": "level4",
+    "levelName": "المستوى الرابع (السنة الرابعة)",
+    "semesterKey": "sem2",
+    "semesterName": "الفصل الدراسي الثاني"
+  },
+  {
+    "code": "ENGS4324",
+    "name": "مشروع التخرج 2",
+    "hours": 3,
+    "levelKey": "level4",
+    "levelName": "المستوى الرابع (السنة الرابعة)",
+    "semesterKey": "sem2",
+    "semesterName": "الفصل الدراسي الثاني"
+  },
+  {
+    "code": "ENGS4307",
+    "name": "روبوت",
+    "hours": 3,
+    "levelKey": "level4",
+    "levelName": "المستوى الرابع (السنة الرابعة)",
+    "semesterKey": "sem2",
+    "semesterName": "الفصل الدراسي الثاني"
+  },
+  {
+    "code": "ENGS4326",
+    "name": "الانظمة والمدن الذكية",
+    "hours": 3,
+    "levelKey": "level4",
+    "levelName": "المستوى الرابع (السنة الرابعة)",
+    "semesterKey": "sem2",
+    "semesterName": "الفصل الدراسي الثاني"
+  }
+]

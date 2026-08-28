@@ -1,0 +1,1798 @@
+{
+  "version": 2,
+  "updatedAt": "2026-08-25",
+  "catalog": [
+    {
+      "code": "ITCS1313",
+      "name": "رياضيات منفصلة",
+      "hours": 3,
+      "levelKey": "level1",
+      "levelName": "المستوى الأول (السنة الأولى)",
+      "semesterKey": "sem1",
+      "semesterName": "الفصل الدراسي الأول"
+    },
+    {
+      "code": "ARAB1206",
+      "name": "اللغة العربية 1",
+      "hours": 2,
+      "levelKey": "level1",
+      "levelName": "المستوى الأول (السنة الأولى)",
+      "semesterKey": "sem1",
+      "semesterName": "الفصل الدراسي الأول"
+    },
+    {
+      "code": "ENGS1202",
+      "name": "الرسم الهندسي",
+      "hours": 2,
+      "levelKey": "level1",
+      "levelName": "المستوى الأول (السنة الأولى)",
+      "semesterKey": "sem1",
+      "semesterName": "الفصل الدراسي الأول"
+    },
+    {
+      "code": "ITCS1312",
+      "name": "أساسيات البرمجة",
+      "hours": 3,
+      "levelKey": "level1",
+      "levelName": "المستوى الأول (السنة الأولى)",
+      "semesterKey": "sem1",
+      "semesterName": "الفصل الدراسي الأول"
+    },
+    {
+      "code": "MATH1411",
+      "name": "تفاضل وتكامل 1",
+      "hours": 4,
+      "levelKey": "level1",
+      "levelName": "المستوى الأول (السنة الأولى)",
+      "semesterKey": "sem1",
+      "semesterName": "الفصل الدراسي الأول"
+    },
+    {
+      "code": "PHYS1301",
+      "name": "فيزياء للهندسة",
+      "hours": 3,
+      "levelKey": "level1",
+      "levelName": "المستوى الأول (السنة الأولى)",
+      "semesterKey": "sem1",
+      "semesterName": "الفصل الدراسي الأول"
+    },
+    {
+      "code": "ENGS1305",
+      "name": "تصميم المنطق الرقمي",
+      "hours": 3,
+      "levelKey": "level1",
+      "levelName": "المستوى الأول (السنة الأولى)",
+      "semesterKey": "sem2",
+      "semesterName": "الفصل الدراسي الثاني"
+    },
+    {
+      "code": "ENGS2302",
+      "name": "دوائر كهربائية",
+      "hours": 3,
+      "levelKey": "level1",
+      "levelName": "المستوى الأول (السنة الأولى)",
+      "semesterKey": "sem2",
+      "semesterName": "الفصل الدراسي الثاني"
+    },
+    {
+      "code": "ITCS1315",
+      "name": "لغة برمجة 1",
+      "hours": 3,
+      "levelKey": "level1",
+      "levelName": "المستوى الأول (السنة الأولى)",
+      "semesterKey": "sem2",
+      "semesterName": "الفصل الدراسي الثاني"
+    },
+    {
+      "code": "ENGL1207",
+      "name": "اللغة الانجليزية 1",
+      "hours": 2,
+      "levelKey": "level1",
+      "levelName": "المستوى الأول (السنة الأولى)",
+      "semesterKey": "sem2",
+      "semesterName": "الفصل الدراسي الثاني"
+    },
+    {
+      "code": "CHEM1304",
+      "name": "كيمياء للهندسة",
+      "hours": 3,
+      "levelKey": "level1",
+      "levelName": "المستوى الأول (السنة الأولى)",
+      "semesterKey": "sem2",
+      "semesterName": "الفصل الدراسي الثاني"
+    },
+    {
+      "code": "MATH1412",
+      "name": "تفاضل وتكامل 2",
+      "hours": 4,
+      "levelKey": "level1",
+      "levelName": "المستوى الأول (السنة الأولى)",
+      "semesterKey": "sem2",
+      "semesterName": "الفصل الدراسي الثاني"
+    },
+    {
+      "code": "ENGS1303",
+      "name": "دوائر إلكترونية",
+      "hours": 3,
+      "levelKey": "level2",
+      "levelName": "المستوى الثاني (السنة الثانية)",
+      "semesterKey": "sem1",
+      "semesterName": "الفصل الدراسي الأول"
+    },
+    {
+      "code": "ENGS2301",
+      "name": "رياضيات للهندسة",
+      "hours": 3,
+      "levelKey": "level2",
+      "levelName": "المستوى الثاني (السنة الثانية)",
+      "semesterKey": "sem1",
+      "semesterName": "الفصل الدراسي الأول"
+    },
+    {
+      "code": "ENGS2303",
+      "name": "لغة برمجة متقدمة",
+      "hours": 3,
+      "levelKey": "level2",
+      "levelName": "المستوى الثاني (السنة الثانية)",
+      "semesterKey": "sem1",
+      "semesterName": "الفصل الدراسي الأول"
+    },
+    {
+      "code": "ENGS2305",
+      "name": "تنظيم وعمارة الحاسوب",
+      "hours": 3,
+      "levelKey": "level2",
+      "levelName": "المستوى الثاني (السنة الثانية)",
+      "semesterKey": "sem1",
+      "semesterName": "الفصل الدراسي الأول"
+    },
+    {
+      "code": "ITCS2321",
+      "name": "تراكيب البيانات وتحليل الخوارزميات",
+      "hours": 3,
+      "levelKey": "level2",
+      "levelName": "المستوى الثاني (السنة الثانية)",
+      "semesterKey": "sem1",
+      "semesterName": "الفصل الدراسي الأول"
+    },
+    {
+      "code": "HIST1201",
+      "name": "القضية الفلسطينية",
+      "hours": 2,
+      "levelKey": "level2",
+      "levelName": "المستوى الثاني (السنة الثانية)",
+      "semesterKey": "sem1",
+      "semesterName": "الفصل الدراسي الأول"
+    },
+    {
+      "code": "ENGS2304",
+      "name": "دوائر كهربائية وإلكترونية متقدمة",
+      "hours": 3,
+      "levelKey": "level2",
+      "levelName": "المستوى الثاني (السنة الثانية)",
+      "semesterKey": "sem2",
+      "semesterName": "الفصل الدراسي الثاني"
+    },
+    {
+      "code": "ENGS2306",
+      "name": "نظم التشغيل للأنظمة الذكية",
+      "hours": 3,
+      "levelKey": "level2",
+      "levelName": "المستوى الثاني (السنة الثانية)",
+      "semesterKey": "sem2",
+      "semesterName": "الفصل الدراسي الثاني"
+    },
+    {
+      "code": "ENGS2307",
+      "name": "الذكاء الاصطناعي",
+      "hours": 3,
+      "levelKey": "level2",
+      "levelName": "المستوى الثاني (السنة الثانية)",
+      "semesterKey": "sem2",
+      "semesterName": "الفصل الدراسي الثاني"
+    },
+    {
+      "code": "ENGS2308",
+      "name": "علم البيانات",
+      "hours": 3,
+      "levelKey": "level2",
+      "levelName": "المستوى الثاني (السنة الثانية)",
+      "semesterKey": "sem2",
+      "semesterName": "الفصل الدراسي الثاني"
+    },
+    {
+      "code": "ITCS2322",
+      "name": "نظم قواعد البيانات",
+      "hours": 3,
+      "levelKey": "level2",
+      "levelName": "المستوى الثاني (السنة الثانية)",
+      "semesterKey": "sem2",
+      "semesterName": "الفصل الدراسي الثاني"
+    },
+    {
+      "code": "ISLM1201",
+      "name": "القرآن الكريم",
+      "hours": 2,
+      "levelKey": "level2",
+      "levelName": "المستوى الثاني (السنة الثانية)",
+      "semesterKey": "sem2",
+      "semesterName": "الفصل الدراسي الثاني"
+    },
+    {
+      "code": "MATH2305",
+      "name": "نظرية الاحصاء والاحتمالات",
+      "hours": 3,
+      "levelKey": "level2",
+      "levelName": "المستوى الثاني (السنة الثانية)",
+      "semesterKey": "sem2",
+      "semesterName": "الفصل الدراسي الثاني"
+    },
+    {
+      "code": "ENGS3302",
+      "name": "معالجة الأنماط",
+      "hours": 3,
+      "levelKey": "level3",
+      "levelName": "المستوى الثالث (السنة الثالثة)",
+      "semesterKey": "sem1",
+      "semesterName": "الفصل الدراسي الأول"
+    },
+    {
+      "code": "ENGS3304",
+      "name": "برمجة وتطوير الويب 1",
+      "hours": 3,
+      "levelKey": "level3",
+      "levelName": "المستوى الثالث (السنة الثالثة)",
+      "semesterKey": "sem1",
+      "semesterName": "الفصل الدراسي الأول"
+    },
+    {
+      "code": "ENGS3307",
+      "name": "هندسة برمجيات",
+      "hours": 3,
+      "levelKey": "level3",
+      "levelName": "المستوى الثالث (السنة الثالثة)",
+      "semesterKey": "sem1",
+      "semesterName": "الفصل الدراسي الأول"
+    },
+    {
+      "code": "ENGS3308",
+      "name": "أنظمة الاتصالات والاشارات الرقمية",
+      "hours": 3,
+      "levelKey": "level3",
+      "levelName": "المستوى الثالث (السنة الثالثة)",
+      "semesterKey": "sem1",
+      "semesterName": "الفصل الدراسي الأول"
+    },
+    {
+      "code": "ITNM2312",
+      "name": "شبكات الحاسوب وتراسل البيانات",
+      "hours": 3,
+      "levelKey": "level3",
+      "levelName": "المستوى الثالث (السنة الثالثة)",
+      "semesterKey": "sem1",
+      "semesterName": "الفصل الدراسي الأول"
+    },
+    {
+      "code": "ENGS3316",
+      "name": "برمجة وتطوير الويب 2",
+      "hours": 3,
+      "levelKey": "level3",
+      "levelName": "المستوى الثالث (السنة الثالثة)",
+      "semesterKey": "sem1",
+      "semesterName": "الفصل الدراسي الأول"
+    },
+    {
+      "code": "ISLM1204",
+      "name": "العقيدة الاسلامية",
+      "hours": 2,
+      "levelKey": "level3",
+      "levelName": "المستوى الثالث (السنة الثالثة)",
+      "semesterKey": "sem1",
+      "semesterName": "الفصل الدراسي الأول"
+    },
+    {
+      "code": "ENGS3200",
+      "name": "التدريب ميداني",
+      "hours": 2,
+      "levelKey": "level3",
+      "levelName": "المستوى الثالث (السنة الثالثة)",
+      "semesterKey": "sem2",
+      "semesterName": "الفصل الدراسي الثاني"
+    },
+    {
+      "code": "ENGS3301",
+      "name": "برمجة الهواتف الذكية 1",
+      "hours": 3,
+      "levelKey": "level3",
+      "levelName": "المستوى الثالث (السنة الثالثة)",
+      "semesterKey": "sem2",
+      "semesterName": "الفصل الدراسي الثاني"
+    },
+    {
+      "code": "ENGS3303",
+      "name": "التعلم الآلي",
+      "hours": 3,
+      "levelKey": "level3",
+      "levelName": "المستوى الثالث (السنة الثالثة)",
+      "semesterKey": "sem2",
+      "semesterName": "الفصل الدراسي الثاني"
+    },
+    {
+      "code": "ENGS3305",
+      "name": "الاتصالات اللاسلكية",
+      "hours": 3,
+      "levelKey": "level3",
+      "levelName": "المستوى الثالث (السنة الثالثة)",
+      "semesterKey": "sem2",
+      "semesterName": "الفصل الدراسي الثاني"
+    },
+    {
+      "code": "ENGS3306",
+      "name": "أنظمة التحكم الآلي",
+      "hours": 3,
+      "levelKey": "level3",
+      "levelName": "المستوى الثالث (السنة الثالثة)",
+      "semesterKey": "sem2",
+      "semesterName": "الفصل الدراسي الثاني"
+    },
+    {
+      "code": "ITNM3319",
+      "name": "أمن البيانات والانظمة المحوسبة",
+      "hours": 3,
+      "levelKey": "level3",
+      "levelName": "المستوى الثالث (السنة الثالثة)",
+      "semesterKey": "sem2",
+      "semesterName": "الفصل الدراسي الثاني"
+    },
+    {
+      "code": "ENGS3315",
+      "name": "برمجة الهواتف الذكية 2",
+      "hours": 3,
+      "levelKey": "level3",
+      "levelName": "المستوى الثالث (السنة الثالثة)",
+      "semesterKey": "sem2",
+      "semesterName": "الفصل الدراسي الثاني"
+    },
+    {
+      "code": "ITCS1201",
+      "name": "الحاسوب والإنترنت",
+      "hours": 2,
+      "levelKey": "level3",
+      "levelName": "المستوى الثالث (السنة الثالثة)",
+      "semesterKey": "sem2",
+      "semesterName": "الفصل الدراسي الثاني"
+    },
+    {
+      "code": "ENGS4305",
+      "name": "برمجة الأنظمة المتضمنة",
+      "hours": 3,
+      "levelKey": "level4",
+      "levelName": "المستوى الرابع (السنة الرابعة)",
+      "semesterKey": "sem1",
+      "semesterName": "الفصل الدراسي الأول"
+    },
+    {
+      "code": "ENGS4315",
+      "name": "التعلم العميق",
+      "hours": 3,
+      "levelKey": "level4",
+      "levelName": "المستوى الرابع (السنة الرابعة)",
+      "semesterKey": "sem1",
+      "semesterName": "الفصل الدراسي الأول"
+    },
+    {
+      "code": "ENGS4323",
+      "name": "مشروع التخرج 1",
+      "hours": 3,
+      "levelKey": "level4",
+      "levelName": "المستوى الرابع (السنة الرابعة)",
+      "semesterKey": "sem1",
+      "semesterName": "الفصل الدراسي الأول"
+    },
+    {
+      "code": "ENGS4318",
+      "name": "معالجة اللغات الطبيعية",
+      "hours": 3,
+      "levelKey": "level4",
+      "levelName": "المستوى الرابع (السنة الرابعة)",
+      "semesterKey": "sem1",
+      "semesterName": "الفصل الدراسي الأول"
+    },
+    {
+      "code": "ENGS4325",
+      "name": "انترنت الأشياء",
+      "hours": 3,
+      "levelKey": "level4",
+      "levelName": "المستوى الرابع (السنة الرابعة)",
+      "semesterKey": "sem1",
+      "semesterName": "الفصل الدراسي الأول"
+    },
+    {
+      "code": "ITNM4313",
+      "name": "الأنظمة الموزعة والسحابية",
+      "hours": 3,
+      "levelKey": "level4",
+      "levelName": "المستوى الرابع (السنة الرابعة)",
+      "semesterKey": "sem1",
+      "semesterName": "الفصل الدراسي الأول"
+    },
+    {
+      "code": "ITNM4321",
+      "name": "الأمن السيبراني",
+      "hours": 3,
+      "levelKey": "level4",
+      "levelName": "المستوى الرابع (السنة الرابعة)",
+      "semesterKey": "sem1",
+      "semesterName": "الفصل الدراسي الأول"
+    },
+    {
+      "code": "ENGS4207",
+      "name": "ريادة الأعمال الهندسية",
+      "hours": 2,
+      "levelKey": "level4",
+      "levelName": "المستوى الرابع (السنة الرابعة)",
+      "semesterKey": "sem2",
+      "semesterName": "الفصل الدراسي الثاني"
+    },
+    {
+      "code": "ENGS4316",
+      "name": "تنقيب البيانات وتحليلها",
+      "hours": 3,
+      "levelKey": "level4",
+      "levelName": "المستوى الرابع (السنة الرابعة)",
+      "semesterKey": "sem2",
+      "semesterName": "الفصل الدراسي الثاني"
+    },
+    {
+      "code": "ENGS4324",
+      "name": "مشروع التخرج 2",
+      "hours": 3,
+      "levelKey": "level4",
+      "levelName": "المستوى الرابع (السنة الرابعة)",
+      "semesterKey": "sem2",
+      "semesterName": "الفصل الدراسي الثاني"
+    },
+    {
+      "code": "ENGS4307",
+      "name": "روبوت",
+      "hours": 3,
+      "levelKey": "level4",
+      "levelName": "المستوى الرابع (السنة الرابعة)",
+      "semesterKey": "sem2",
+      "semesterName": "الفصل الدراسي الثاني"
+    },
+    {
+      "code": "ENGS4326",
+      "name": "الانظمة والمدن الذكية",
+      "hours": 3,
+      "levelKey": "level4",
+      "levelName": "المستوى الرابع (السنة الرابعة)",
+      "semesterKey": "sem2",
+      "semesterName": "الفصل الدراسي الثاني"
+    }
+  ],
+  "courses": {
+    "ITCS1313": {
+      "folderId": "1sdcSl-lSfmlQZPMLlQAdRMyxljnkRcQP",
+      "tips": "مادة تفكير منطقي بحت أساسية لمهندس الحاسوب؛ التمكن فيها بيعتمد على فهمك الـ Truth Tables، أساليب الإثبات (Proof Methods)، الـ Sets والـ Functions، والـ Graphs. حل أسئلة السنوات هو أسرع طريق للعلامة الكاملة.",
+      "available": true
+    },
+    "ARAB1206": {
+      "folderId": "1YHsJTqjoLwdov8ZvbjjQnqDkSFSy6rhs",
+      "tips": "مادة سهلة لرفع المعدل. ركز على القواعد النحوية الأساسية (المنصوبات، المرفوعات) وفهم النصوص الأدبية المحددة في الكتاب.",
+      "available": true
+    },
+    "ENGS1202": {
+      "folderId": "1yt_KdRqNZuCszbkY8QuSo-j0d5pZoWeJ",
+      "tips": "افهم واجهة البرنامج والأدوات كويس ، وركز على تطبيق المماسات ورسم المساقط بدقة؛ المادة بتعتمد على الممارسة باليد .",
+      "available": true
+    },
+    "ITCS1312": {
+      "folderId": "1nP2TOxn_ns6-x-N7TdPepBVJ0I0MpxdX",
+      "tips": "أول خطوة حقيقية لك في البرمجة بلغة Java على الـ NetBeans! لا تدرس الكود بنظرك؛ افتح البرنامج واكتب المتغيرات، الشروط، الـ Loops، والـ Functions بيدك واعمل تتبع للكود خطوة بخطوة عشان يفهم عقلك المنطق البرمجي.",
+      "available": true
+    },
+    "MATH1411": {
+      "folderId": "1JgklIZwolNJC82YfAOA6BZemE_jU-cfK",
+      "tips": "حجر الأساس للرياضيات الهندسية؛ المادة مش صعبة بس بتحتاج حل أفكار ومسائل بإيدك أولاً بأول، خصوصاً موضوعات نهايات الدوال، المشتقات، وتطبيقاتها وقواعد السلسلة , هي بتشبه رياضيات توجيهي بشكل كبير ",
+      "available": true
+    },
+    "PHYS1301": {
+      "folderId": "1H8kAWlI32HW3FYF1fpN4w1S8jiIjZPAE",
+      "tips": "الفيزياء الهندسية تركز على الكهرباء والمغناطيسية و تحليل متجهات . لفهم المادة بشكل ممتاز، بجانب شرح الدكتور استعن بقنوات و شرح مثل شرح د. احمد عوض على يوتيوب واحرص على حل الواجبات بانتظام.",
+      "available": true
+    },
+    "ENGS1305": {
+      "folderId": "16iJnqIh9FgG6Gnp5DNp_B-vLRSjhij2O",
+      "tips": "تصميم المنطق الرقمي ممتع جداً ويربط البرمجيات بالعتاد. ركز على أنظمة الأعداد (Binary, Hex)، وبوابات المنطق (Logic Gates)، وجداول الحقيقة وكارنوف ماب (Karnaugh Map) لتبسيط الدوائر , حل واجب كل محاضرة أولاً بأول هو السر . ",
+      "available": true
+    },
+    "ENGS2302": {
+      "folderId": "1cZmtoKjXW9tx1WhRwqi0EHcZWCfmbREK",
+      "tips": "من أساسيات الهندسة! افهم جيداً قوانين كيرشوف (KVL & KCL)، ونظريات التحليل مثل (Thevenin & Norton) وقانون أوم. الشق العملي يساعدك كثيراً في استيعاب المفاهيم.",
+      "available": true
+    },
+    "ITCS1315": {
+      "folderId": "1fDi8cgC0KdHio3BjeMG9gRnfo26cQHh0",
+      "tips": "النقلة الحقيقية في التفكير البرمجي لربط الكود بالواقع؛ اضبط مفاهيم الـ OOP الأربعة (Encapsulation, Inheritance, Polymorphism, Abstraction) وطبق كود كل مفهوم بيدك على الـ NetBeans بدل الاكتفاء بالفهم النظري.",
+      "available": true
+    },
+    "ENGL1207": {
+      "folderId": "1NzwrmvF-SZpeKBGDA-sSmNtC29r_POqc",
+      "tips": "مادة لتطوير المهارات الأكاديمية باللغة؛ بتعتمد على حفظ المفردات بالنصوص  وفهم القواعد و مع حل اسئلة نماذج سابقة الامور تمام.",
+      "available": true
+    },
+    "CHEM1304": {
+      "folderId": "1__4odEVVK7arFCmIShdwZihlkZ5PFhl5",
+      "tips": "لمادة حسابية ومفاهيمية بامتياز؛ التركيز الثقيل بالامتحانات بيكون على حسابات الـ Stoichiometry، قوانين الغازات (Gases)، والروابط الكيميائية (Chemical Bonding). حل مسائل الكتاب بعد كل شابتر هو اللي بضمن لك التميز",
+      "available": true
+    },
+    "MATH1412": {
+      "folderId": "1tA-zJc6d6F4emdo2cSD8wRTMwqF2RG93",
+      "tips": "تكملة لتفاضل وتكامل 1 لمادة دسمة وبتحتاج حل دائم؛ ركز جداً على طرق التكامل (Techniques of Integration) واعرف متى تستخدم كل طريقة، وافهم اختبارات التقارب والتباعد للـ Infinite Series .",
+      "available": true
+    },
+    "ENGS1303": {
+      "folderId": "1blFoiCIQ5W6g5uNnK98izNYPMito6_yC",
+      "tips": "الانتقال من الدوائر المثالية للمكونات الحقيقية؛ ركز على فهم سلوك الدايود (Diode) والترانزستور (BJT / FET) وحسابات الـ DC و AC Analysis، ورسم الـ Waveforms بدقة",
+      "available": true
+    },
+    "ENGS2301": {
+      "folderId": "1iDWwMJps6UpX8hhZ3hGAgx421-2mSlUS",
+      "tips": "المساق اللي بربط الرياضيات بالتطبيقات الهندسية الحقيقية؛ ركز فيه على المصفوفات (Matrices)، المتجهات (Vectors)، وتفاضل وتكامل الدوال متعددة المتغيرات، لأنها أساس لمجالات الذكاء الاصطناعي ومعالجة الإشارات لاحقاً",
+      "available": true
+    },
+    "ENGS2303": {
+      "folderId": "1wqcs39MnS5x_-XNho4kOyNjIFYlBl_lr",
+      "tips": "بايثون تمتاز بسينتاكس بسيط وقوي؛ السر في المساق يكمن في إتقان التعامل مع هيكلة البيانات (Lists, Tuples, Sets, Dictionaries) وفهم كيفية كتابة الدوائر البرمجية بطريقة منظمة باستخدام Functions و Lambda",
+      "available": true
+    },
+    "ENGS2305": {
+      "folderId": "1MohDTxcDXzmVfmVfwA_Acdn1eSTRMScd",
+      "tips": "كيف يفكر المعالج تحت المظلة؟ ركز على فهم مسار البيانات (Data Path)، السجلات (Registers)، وكيفية تنفيذ التعليمات بلغة التجميع (Assembly / MIPS) لتستوعب كيف يتحول كودك لعتاد حقيقي.",
+      "available": true
+    },
+    "ITCS2321": {
+      "folderId": "1NpEnKYxm3tbKofUhWS8V9zDFJqNw3uoW",
+      "tips": "المادة الأهم على الإطلاق لمقابلات العمل والتفكير البرمجي الحقيقي؛ ركز على فهم الـ Stacks, Queues, Linked Lists, Trees, و Graphs، واعرف متى تختار كل نوع بناءً على التعقيد الزماني  (Big-O Notation)",
+      "available": true
+    },
+    "HIST1201": {
+      "folderId": "1FIiG8_PjYqG6EDpNxJ_hmSygJ_-17otr",
+      "tips": "مساق وطني وثقافي مهم لرفع المعدل؛ يعتمد على الفهم السردي والربط الزمني للمحطات التاريخية المفصلية. التلخيص والمراجعة من المراجع المعتمدة يضمن لك العلامة الكاملة بأسئلة الامتحان.",
+      "available": true
+    }
+  },
+  "faculty": [
+    {
+      "id": "faculty-001",
+      "name": "عبد الكريم سمهود",
+      "phone": "+972 59 972 1533",
+      "role": "الهيئة الأكاديمية للتخصص",
+      "department": "هندسة النظم الذكية والحاسوب",
+      "note": "",
+      "visible": true,
+      "sortOrder": 1
+    },
+    {
+      "id": "faculty-002",
+      "name": "أحمد الأشقر",
+      "phone": "+970 599 832 059",
+      "role": "الهيئة الأكاديمية للتخصص",
+      "department": "هندسة النظم الذكية والحاسوب",
+      "note": "",
+      "visible": true,
+      "sortOrder": 2
+    },
+    {
+      "id": "faculty-003",
+      "name": "أشرف نجم",
+      "phone": "",
+      "role": "الهيئة الأكاديمية للتخصص",
+      "department": "هندسة النظم الذكية والحاسوب",
+      "note": "",
+      "visible": true,
+      "sortOrder": 3
+    },
+    {
+      "id": "faculty-004",
+      "name": "أميرة سكيك",
+      "phone": "",
+      "role": "الهيئة الأكاديمية للتخصص",
+      "department": "هندسة النظم الذكية والحاسوب",
+      "note": "",
+      "visible": true,
+      "sortOrder": 4
+    },
+    {
+      "id": "faculty-005",
+      "name": "محمود وحيد صيدم",
+      "phone": "",
+      "role": "الهيئة الأكاديمية للتخصص",
+      "department": "هندسة النظم الذكية والحاسوب",
+      "note": "",
+      "visible": true,
+      "sortOrder": 5
+    },
+    {
+      "id": "faculty-006",
+      "name": "كاظم اللوقة",
+      "phone": "+972 59 892 4935",
+      "role": "الهيئة الأكاديمية للتخصص",
+      "department": "هندسة النظم الذكية والحاسوب",
+      "note": "",
+      "visible": true,
+      "sortOrder": 6
+    },
+    {
+      "id": "faculty-007",
+      "name": "مصباح موسى",
+      "phone": "+972 59 976 4980",
+      "role": "الهيئة الأكاديمية للتخصص",
+      "department": "هندسة النظم الذكية والحاسوب",
+      "note": "",
+      "visible": true,
+      "sortOrder": 7
+    },
+    {
+      "id": "faculty-008",
+      "name": "إسماعيل أبو هين",
+      "phone": "+972 59 986 0263",
+      "role": "الهيئة الأكاديمية للتخصص",
+      "department": "هندسة النظم الذكية والحاسوب",
+      "note": "",
+      "visible": true,
+      "sortOrder": 8
+    },
+    {
+      "id": "faculty-009",
+      "name": "عماد شاهين",
+      "phone": "+972 59 985 6560",
+      "role": "الهيئة الأكاديمية للتخصص",
+      "department": "هندسة النظم الذكية والحاسوب",
+      "note": "",
+      "visible": true,
+      "sortOrder": 9
+    },
+    {
+      "id": "faculty-010",
+      "name": "آلاء الدماغ",
+      "phone": "+972 59 542 6680",
+      "role": "الهيئة الأكاديمية للتخصص",
+      "department": "هندسة النظم الذكية والحاسوب",
+      "note": "",
+      "visible": true,
+      "sortOrder": 10
+    },
+    {
+      "id": "faculty-011",
+      "name": "رأفت نجم",
+      "phone": "+63 954 223 7088",
+      "role": "الهيئة الأكاديمية للتخصص",
+      "department": "هندسة النظم الذكية والحاسوب",
+      "note": "",
+      "visible": true,
+      "sortOrder": 11
+    },
+    {
+      "id": "faculty-012",
+      "name": "يحيى عامر",
+      "phone": "+972 59 915 6111",
+      "role": "الهيئة الأكاديمية للتخصص",
+      "department": "هندسة النظم الذكية والحاسوب",
+      "note": "",
+      "visible": true,
+      "sortOrder": 12
+    },
+    {
+      "id": "faculty-013",
+      "name": "سحر السمك",
+      "phone": "+972 59 974 9520",
+      "role": "الهيئة الأكاديمية للتخصص",
+      "department": "هندسة النظم الذكية والحاسوب",
+      "note": "",
+      "visible": true,
+      "sortOrder": 13
+    },
+    {
+      "id": "faculty-014",
+      "name": "محمد مسلم",
+      "phone": "",
+      "role": "الهيئة الأكاديمية للتخصص",
+      "department": "هندسة النظم الذكية والحاسوب",
+      "note": "",
+      "visible": true,
+      "sortOrder": 14
+    },
+    {
+      "id": "faculty-015",
+      "name": "حنين حجازي",
+      "phone": "+970 597 014 257",
+      "role": "الهيئة الأكاديمية للتخصص",
+      "department": "هندسة النظم الذكية والحاسوب",
+      "note": "",
+      "visible": true,
+      "sortOrder": 15
+    },
+    {
+      "id": "faculty-016",
+      "name": "داليا الخرازين",
+      "phone": "+972 59 467 2121",
+      "role": "الهيئة الأكاديمية للتخصص",
+      "department": "هندسة النظم الذكية والحاسوب",
+      "note": "",
+      "visible": true,
+      "sortOrder": 16
+    },
+    {
+      "id": "faculty-017",
+      "name": "محمد الشيخ",
+      "phone": "",
+      "role": "الهيئة الأكاديمية للتخصص",
+      "department": "هندسة النظم الذكية والحاسوب",
+      "note": "",
+      "visible": true,
+      "sortOrder": 17
+    },
+    {
+      "id": "faculty-018",
+      "name": "عبد الجواد",
+      "phone": "",
+      "role": "الهيئة الأكاديمية للتخصص",
+      "department": "هندسة النظم الذكية والحاسوب",
+      "note": "",
+      "visible": true,
+      "sortOrder": 18
+    },
+    {
+      "id": "faculty-019",
+      "name": "محمود عاشور",
+      "phone": "",
+      "role": "الهيئة الأكاديمية للتخصص",
+      "department": "هندسة النظم الذكية والحاسوب",
+      "note": "",
+      "visible": true,
+      "sortOrder": 19
+    },
+    {
+      "id": "faculty-020",
+      "name": "مها العقيلي",
+      "phone": "+972 59 728 5672",
+      "role": "الهيئة الأكاديمية للتخصص",
+      "department": "هندسة النظم الذكية والحاسوب",
+      "note": "",
+      "visible": true,
+      "sortOrder": 20
+    },
+    {
+      "id": "faculty-pdf-021",
+      "name": "أديب أغا",
+      "phone": "0599461372",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 21
+    },
+    {
+      "id": "faculty-pdf-022",
+      "name": "رائدة",
+      "phone": "0599993151",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 22
+    },
+    {
+      "id": "faculty-pdf-023",
+      "name": "عطاف",
+      "phone": "0599718815",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 23
+    },
+    {
+      "id": "faculty-pdf-024",
+      "name": "محمد عطا مصطفى الجبور",
+      "phone": "0599600708",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 24
+    },
+    {
+      "id": "faculty-pdf-025",
+      "name": "ناصر محمود علي عيد",
+      "phone": "0599603043",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 25
+    },
+    {
+      "id": "faculty-pdf-026",
+      "name": "موسى محمد أحمد انصيوي",
+      "phone": "0599988638",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 26
+    },
+    {
+      "id": "faculty-pdf-027",
+      "name": "رندة شرير",
+      "phone": "0599724461",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 27
+    },
+    {
+      "id": "faculty-pdf-028",
+      "name": "نسرين معمر",
+      "phone": "0598838389",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 28
+    },
+    {
+      "id": "faculty-pdf-029",
+      "name": "أيمن الديراوي",
+      "phone": "0599361127",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 29
+    },
+    {
+      "id": "faculty-pdf-030",
+      "name": "محمد غانم الأسطل",
+      "phone": "0599718180",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 30
+    },
+    {
+      "id": "faculty-pdf-031",
+      "name": "ماجد أبو حمام",
+      "phone": "0599737742",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 31
+    },
+    {
+      "id": "faculty-pdf-032",
+      "name": "محمود المصري",
+      "phone": "0599410187",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 32
+    },
+    {
+      "id": "faculty-pdf-033",
+      "name": "أشرف بربخ",
+      "phone": "0599088599",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 33
+    },
+    {
+      "id": "faculty-pdf-034",
+      "name": "أحمد السر",
+      "phone": "+972595221321",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 34
+    },
+    {
+      "id": "faculty-pdf-035",
+      "name": "وائل عاصي",
+      "phone": "0597892662",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 35
+    },
+    {
+      "id": "faculty-pdf-036",
+      "name": "أحمد المقادمة",
+      "phone": "0599929421",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 36
+    },
+    {
+      "id": "faculty-pdf-037",
+      "name": "حسن القطراوي",
+      "phone": "+972592417707",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 37
+    },
+    {
+      "id": "faculty-pdf-038",
+      "name": "سامية أبو سعيفان",
+      "phone": "0598849788",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 38
+    },
+    {
+      "id": "faculty-pdf-039",
+      "name": "ابتسام عمر إسماعيل حمودة",
+      "phone": "0599855116",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 39
+    },
+    {
+      "id": "faculty-pdf-040",
+      "name": "نجاح السميري",
+      "phone": "+970597052233",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 40
+    },
+    {
+      "id": "faculty-pdf-041",
+      "name": "عثمان شخصة",
+      "phone": "+972597203180",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 41
+    },
+    {
+      "id": "faculty-pdf-042",
+      "name": "تميم",
+      "phone": "0599172009",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 42
+    },
+    {
+      "id": "faculty-pdf-043",
+      "name": "عصام داود",
+      "phone": "0599562827",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 43
+    },
+    {
+      "id": "faculty-pdf-044",
+      "name": "رأفت محمد خليل أبو غالي",
+      "phone": "0599290025",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 44
+    },
+    {
+      "id": "faculty-pdf-045",
+      "name": "نبيلة إبراهيم مسلم بربخ",
+      "phone": "0599560145",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 45
+    },
+    {
+      "id": "faculty-pdf-046",
+      "name": "عبلة ثابت",
+      "phone": "0599496851",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 46
+    },
+    {
+      "id": "faculty-pdf-047",
+      "name": "هناء الأسطل",
+      "phone": "0599370938",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 47
+    },
+    {
+      "id": "faculty-pdf-048",
+      "name": "عبد الكريم محيسن",
+      "phone": "0599447704",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 48
+    },
+    {
+      "id": "faculty-pdf-049",
+      "name": "أحمد المبحوح",
+      "phone": "+970598882350",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 49
+    },
+    {
+      "id": "faculty-pdf-050",
+      "name": "نافذ الجعب",
+      "phone": "0599920845",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 50
+    },
+    {
+      "id": "faculty-pdf-051",
+      "name": "سليم النجار",
+      "phone": "0599628765",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 51
+    },
+    {
+      "id": "faculty-pdf-052",
+      "name": "إبراهيم شيخ العيد",
+      "phone": "0599423187",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 52
+    },
+    {
+      "id": "faculty-pdf-053",
+      "name": "عماد أبو دية",
+      "phone": "0599850804",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 53
+    },
+    {
+      "id": "faculty-pdf-054",
+      "name": "زياد أبو يوسف",
+      "phone": "0599756394",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 54
+    },
+    {
+      "id": "faculty-pdf-055",
+      "name": "لميس سمحان",
+      "phone": "+972592597056",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 55
+    },
+    {
+      "id": "faculty-pdf-056",
+      "name": "جهاد نصار",
+      "phone": "+970599464441",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 56
+    },
+    {
+      "id": "faculty-pdf-057",
+      "name": "باسل ضهير",
+      "phone": "0599182009",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 57
+    },
+    {
+      "id": "faculty-pdf-058",
+      "name": "صابر أحمد",
+      "phone": "0599622224",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 58
+    },
+    {
+      "id": "faculty-pdf-059",
+      "name": "حسين الصليبي",
+      "phone": "0599236244",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 59
+    },
+    {
+      "id": "faculty-pdf-060",
+      "name": "أسامة أبو سلطان",
+      "phone": "0595261720",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 60
+    },
+    {
+      "id": "faculty-pdf-061",
+      "name": "منير أبو جديان",
+      "phone": "0599600464",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 61
+    },
+    {
+      "id": "faculty-pdf-062",
+      "name": "ماجد ديب",
+      "phone": "0599726999",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 62
+    },
+    {
+      "id": "faculty-pdf-063",
+      "name": "رئيس الدالي",
+      "phone": "0599768258",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 63
+    },
+    {
+      "id": "faculty-pdf-064",
+      "name": "بسام صيام",
+      "phone": "0599855203",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 64
+    },
+    {
+      "id": "faculty-pdf-065",
+      "name": "نصر سهمود",
+      "phone": "+972599497011",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 65
+    },
+    {
+      "id": "faculty-pdf-066",
+      "name": "أحمد مهنا",
+      "phone": "+972599946569",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 66
+    },
+    {
+      "id": "faculty-pdf-067",
+      "name": "هبة الحرازين",
+      "phone": "0599457769",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 67
+    },
+    {
+      "id": "faculty-pdf-068",
+      "name": "محمد أبو سمعان",
+      "phone": "+972595054105",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 68
+    },
+    {
+      "id": "faculty-pdf-069",
+      "name": "حامد عاشور",
+      "phone": "+972599977249",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 69
+    },
+    {
+      "id": "faculty-pdf-070",
+      "name": "محمد حسونة",
+      "phone": "0599171453",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 70
+    },
+    {
+      "id": "faculty-pdf-071",
+      "name": "محمد الرياحي",
+      "phone": "+972008079159",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "الرقم كما ظهر في PDF ويحتاج مراجعة",
+      "visible": true,
+      "sortOrder": 71
+    },
+    {
+      "id": "faculty-pdf-072",
+      "name": "عاطف قانوع",
+      "phone": "+972592159280",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 72
+    },
+    {
+      "id": "faculty-pdf-073",
+      "name": "محمود الشاعر",
+      "phone": "+970599402988",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 73
+    },
+    {
+      "id": "faculty-pdf-074",
+      "name": "أحمد الأسطل",
+      "phone": "0598406336",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 74
+    },
+    {
+      "id": "faculty-pdf-075",
+      "name": "أسامة رشاد كساب",
+      "phone": "0599334741",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 75
+    },
+    {
+      "id": "faculty-pdf-076",
+      "name": "حمدي أبو ليلة",
+      "phone": "0595294213",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 76
+    },
+    {
+      "id": "faculty-pdf-077",
+      "name": "علا الأسطل",
+      "phone": "0599758980",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "رقم إضافي في PDF: +972102045811 | الرقم كما ظهر في PDF ويحتاج مراجعة",
+      "visible": true,
+      "sortOrder": 77
+    },
+    {
+      "id": "faculty-pdf-078",
+      "name": "سامي العجوري",
+      "phone": "+970599404670",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 78
+    },
+    {
+      "id": "faculty-pdf-079",
+      "name": "ماهر قنن",
+      "phone": "0599495670",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 79
+    },
+    {
+      "id": "faculty-pdf-080",
+      "name": "وفاء عابد",
+      "phone": "0599717391",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 80
+    },
+    {
+      "id": "faculty-pdf-081",
+      "name": "حسام حنودة",
+      "phone": "0599183683",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 81
+    },
+    {
+      "id": "faculty-pdf-082",
+      "name": "هشام الأقرع",
+      "phone": "0597555646",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 82
+    },
+    {
+      "id": "faculty-pdf-083",
+      "name": "نصر عبد العال",
+      "phone": "0599832595",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 83
+    },
+    {
+      "id": "faculty-pdf-084",
+      "name": "أيمن أغا",
+      "phone": "0599603338",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 84
+    },
+    {
+      "id": "faculty-pdf-085",
+      "name": "سمير النجار",
+      "phone": "0599858535",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 85
+    },
+    {
+      "id": "faculty-pdf-086",
+      "name": "أسامة القطاوي",
+      "phone": "0592462977",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 86
+    },
+    {
+      "id": "faculty-pdf-087",
+      "name": "عدلي الشاعر",
+      "phone": "+972599749707",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 87
+    },
+    {
+      "id": "faculty-pdf-088",
+      "name": "خميس الكيلاني",
+      "phone": "0599711690",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 88
+    },
+    {
+      "id": "faculty-pdf-089",
+      "name": "عادل النحال",
+      "phone": "0599455758",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 89
+    },
+    {
+      "id": "faculty-pdf-090",
+      "name": "سائد عايش",
+      "phone": "0599762010",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 90
+    },
+    {
+      "id": "faculty-pdf-091",
+      "name": "رمضان الزيان",
+      "phone": "",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "الرقم غير واضح في PDF؛ يراجعه الأدمن",
+      "visible": true,
+      "sortOrder": 91
+    },
+    {
+      "id": "faculty-pdf-092",
+      "name": "رمضان أبو جزر",
+      "phone": "0599772431",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 92
+    },
+    {
+      "id": "faculty-pdf-093",
+      "name": "عبد الله الخطيب",
+      "phone": "0599198380",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 93
+    },
+    {
+      "id": "faculty-pdf-094",
+      "name": "منذر المقيد",
+      "phone": "0599709771",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 94
+    },
+    {
+      "id": "faculty-pdf-095",
+      "name": "سعيد رضوان",
+      "phone": "0599769197",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 95
+    },
+    {
+      "id": "faculty-pdf-096",
+      "name": "محمد الأعرج",
+      "phone": "0592714471",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 96
+    },
+    {
+      "id": "faculty-pdf-097",
+      "name": "إياس سمير صمد",
+      "phone": "0599327733",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 97
+    },
+    {
+      "id": "faculty-pdf-098",
+      "name": "هاني دلول",
+      "phone": "0599345943",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 98
+    },
+    {
+      "id": "faculty-pdf-099",
+      "name": "عصام الطويل",
+      "phone": "0599346889",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 99
+    },
+    {
+      "id": "faculty-pdf-100",
+      "name": "عماد يوسف",
+      "phone": "0599849211",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 100
+    },
+    {
+      "id": "faculty-pdf-101",
+      "name": "حمادة طلاع",
+      "phone": "0598853003",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 101
+    },
+    {
+      "id": "faculty-pdf-102",
+      "name": "أكرم أبو خوصة",
+      "phone": "0599853510",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 102
+    },
+    {
+      "id": "faculty-pdf-103",
+      "name": "سامر نواجحة",
+      "phone": "+972599012398",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 103
+    },
+    {
+      "id": "faculty-pdf-104",
+      "name": "أحمد حماد",
+      "phone": "0597992239",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 104
+    },
+    {
+      "id": "faculty-pdf-105",
+      "name": "ياسر أبو عجوة",
+      "phone": "0599858507",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 105
+    },
+    {
+      "id": "faculty-pdf-106",
+      "name": "إبراهيم جعبري",
+      "phone": "0599027447",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 106
+    },
+    {
+      "id": "faculty-pdf-107",
+      "name": "هالة الحرازين",
+      "phone": "0599768850",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 107
+    },
+    {
+      "id": "faculty-pdf-108",
+      "name": "مرفت سرداح",
+      "phone": "0599486888",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 108
+    },
+    {
+      "id": "faculty-pdf-109",
+      "name": "حسام بدر",
+      "phone": "0598929287",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 109
+    },
+    {
+      "id": "faculty-pdf-110",
+      "name": "وهاج أبو لحية",
+      "phone": "+972597724653",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 110
+    },
+    {
+      "id": "faculty-pdf-111",
+      "name": "ازير الشنباري",
+      "phone": "+972599236023",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 111
+    },
+    {
+      "id": "faculty-pdf-112",
+      "name": "رائد الحجار",
+      "phone": "0599709956",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 112
+    },
+    {
+      "id": "faculty-pdf-113",
+      "name": "صابر أحمد (قرآن كريم)",
+      "phone": "+970567622224",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "الرقم كما ظهر في PDF ويحتاج مراجعة",
+      "visible": true,
+      "sortOrder": 113
+    },
+    {
+      "id": "faculty-pdf-114",
+      "name": "حيدر القاضي",
+      "phone": "+972599568293",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 114
+    },
+    {
+      "id": "faculty-pdf-115",
+      "name": "غدير المهتدي",
+      "phone": "0599322887",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 115
+    },
+    {
+      "id": "faculty-pdf-116",
+      "name": "محمد حمدونة",
+      "phone": "+972598018101",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "الرقم كما ظهر في PDF ويحتاج مراجعة",
+      "visible": true,
+      "sortOrder": 116
+    },
+    {
+      "id": "faculty-pdf-117",
+      "name": "بسمة بارود",
+      "phone": "0599431430",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 117
+    },
+    {
+      "id": "faculty-pdf-118",
+      "name": "سيف عاشور",
+      "phone": "+9725997357475",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "الرقم كما ظهر في PDF ويحتاج مراجعة",
+      "visible": true,
+      "sortOrder": 118
+    },
+    {
+      "id": "faculty-pdf-119",
+      "name": "بلسم",
+      "phone": "+972597184535",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "الرقم كما ظهر في PDF ويحتاج مراجعة",
+      "visible": true,
+      "sortOrder": 119
+    },
+    {
+      "id": "faculty-pdf-120",
+      "name": "جميل عدوان",
+      "phone": "+972599468522",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "الرقم كما ظهر في PDF ويحتاج مراجعة",
+      "visible": true,
+      "sortOrder": 120
+    },
+    {
+      "id": "faculty-pdf-121",
+      "name": "محمد الدبور",
+      "phone": "0599789912",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "",
+      "visible": true,
+      "sortOrder": 121
+    },
+    {
+      "id": "faculty-pdf-122",
+      "name": "رائد بلبل",
+      "phone": "+972599894739",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "الرقم كما ظهر في PDF ويحتاج مراجعة",
+      "visible": true,
+      "sortOrder": 122
+    },
+    {
+      "id": "faculty-pdf-123",
+      "name": "أحمد أبو دية",
+      "phone": "+972597784545",
+      "role": "دكتور/عضو هيئة أكاديمية",
+      "department": "دليل الأرقام الأكاديمية 2025",
+      "note": "الرقم كما ظهر في PDF ويحتاج مراجعة",
+      "visible": true,
+      "sortOrder": 123
+    }
+  ]
+}

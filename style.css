@@ -245,10 +245,29 @@ html, body {
   border-color: var(--border-hover);
 }
 
+.sidebar.collapsed .sidebar-header {
+  position: relative;
+  justify-content: center;
+  padding: 0;
+}
+
+.sidebar.collapsed .sidebar-logo {
+  display: none;
+}
+
 .sidebar.collapsed .toggle-sidebar-btn {
   transform: rotate(180deg);
   margin: 0 auto;
   display: flex !important;
+  position: relative;
+  z-index: 3;
+  pointer-events: auto;
+}
+
+@media (min-width: 769px) {
+  .sidebar.collapsed .sidebar-header {
+    overflow: visible;
+  }
 }
 
 .sidebar-nav {
@@ -410,6 +429,7 @@ html, body {
 .main-layout {
   flex-grow: 1;
   margin-right: 280px;
+  padding-top: 90px;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -418,6 +438,14 @@ html, body {
 
 .sidebar.collapsed + .main-layout {
   margin-right: 80px;
+}
+
+.sidebar.collapsed + .main-layout .app-header {
+  right: 80px;
+}
+
+.main-layout:has(.app-header.compact) {
+  padding-top: 70px;
 }
 
 /* Header UI Elements */
@@ -429,11 +457,14 @@ html, body {
   align-items: center;
   justify-content: space-between;
   gap: 30px;
+  background: color-mix(in srgb, var(--bg-primary) 92%, transparent);
   backdrop-filter: var(--glass-blur);
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 280px;
   z-index: 90;
-  transition: height var(--transition-normal), padding var(--transition-normal);
+  transition: height var(--transition-normal), padding var(--transition-normal), right var(--transition-normal);
 }
 
 .app-header.compact {
@@ -1849,6 +1880,207 @@ a.detail-value:hover {
   text-decoration: underline;
 }
 
+/* Faculty Directory Layout */
+.faculty-search-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.faculty-search-box {
+  position: relative;
+  flex: 1;
+  max-width: 620px;
+}
+
+.faculty-search-box .toolbar-search {
+  padding-left: 52px;
+}
+
+.faculty-search-box .clear-search-btn {
+  display: flex;
+}
+
+.faculty-search-suggestions {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 8px 0;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--bg-secondary);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+}
+
+.faculty-suggestion-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 16px;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  text-align: right;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.faculty-suggestion-item:hover {
+  background: var(--bg-tertiary);
+}
+
+.faculty-suggestion-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.faculty-suggestion-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.faculty-suggestion-role,
+.faculty-suggestion-phone,
+.faculty-suggestion-empty,
+.faculty-results-count {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+.faculty-suggestion-phone {
+  direction: ltr;
+  white-space: nowrap;
+}
+
+.faculty-suggestion-empty {
+  display: block;
+  padding: 16px;
+  text-align: center;
+}
+
+.faculty-results-count {
+  white-space: nowrap;
+}
+
+.faculty-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 20px;
+}
+
+.faculty-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 22px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  background: var(--glass-bg);
+  box-shadow: var(--card-shadow);
+  backdrop-filter: var(--glass-blur);
+  transition: transform var(--transition-normal), border-color var(--transition-normal);
+}
+
+.faculty-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-hover);
+}
+
+.faculty-card-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.faculty-avatar {
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: var(--radius-md);
+  background: rgba(26, 188, 156, 0.1);
+  color: #1abc9c;
+  font-size: 1.25rem;
+}
+
+.faculty-card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.faculty-name {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.faculty-role,
+.faculty-note {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+.faculty-card-details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-color);
+}
+
+.faculty-phone-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.faculty-phone-link {
+  direction: ltr;
+  color: var(--accent-primary);
+  font: 700 1rem var(--font-tech);
+  text-decoration: none;
+}
+
+.faculty-phone-link:hover {
+  text-decoration: underline;
+}
+
+.faculty-phone-empty {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.faculty-copy-btn {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.faculty-copy-btn:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
 /* Modal Overlay & Container */
 .modal-overlay {
   position: fixed;
@@ -2048,10 +2280,17 @@ a.detail-value:hover {
   
   .main-layout {
     margin-right: 0 !important;
+    padding-top: 90px;
+  }
+
+  .main-layout:has(.app-header.compact) {
+    padding-top: 70px;
   }
   
   .app-header {
     height: 90px;
+    right: 0;
+    left: 0;
     padding: 16px 20px;
     flex-direction: row;
     align-items: center;
@@ -2368,9 +2607,32 @@ a.detail-value:hover {
   .advice-text,
   .item-name-text,
   .course-name-label,
-  .section-title {
+  .section-title,
+  .faculty-name,
+  .faculty-note {
     overflow-wrap: break-word;
     word-break: break-word;
+  }
+
+  .faculty-search-panel,
+  .faculty-search-box {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .faculty-search-panel {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .faculty-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .faculty-suggestion-item {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
   }
 }
 }

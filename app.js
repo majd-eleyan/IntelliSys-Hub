@@ -126,7 +126,8 @@ const AppState = {
   searchQuery: "",
   activeCategory: "level1",
   availableCourseFiles: [], // Cache of files in current course
-  googleDriveFoldersMap: {} // Store resolved names and IDs
+  googleDriveFoldersMap: {}, // Store resolved names and IDs
+  siteData: null
 };
 
 // --------------------------------------------------
@@ -163,8 +164,25 @@ document.addEventListener("DOMContentLoaded", async () => {
     };
   }
 
+  // Load editable public state exported from admin.html
+  try {
+    const siteDataResponse = await fetch("site-data.json", { cache: "no-store" });
+    if (siteDataResponse.ok) {
+      AppState.siteData = await siteDataResponse.json();
+      AppState.config = {
+        ...AppState.config,
+        courses: { ...(AppState.config.courses || {}), ...(AppState.siteData.courses || {}) },
+        faculty: Array.isArray(AppState.siteData.faculty) ? AppState.siteData.faculty : []
+      };
+    }
+  } catch (error) {
+    console.warn("Could not read site-data.json; using config.json only", error);
+  }
+
   // Populate active courses dropdown in toolbar
   populateCoursesDropdown();
+  setupFacultySearch();
+  renderFacultyContacts();
 
   // Render Dashboard
   renderDashboard();
@@ -282,6 +300,167 @@ function setupGlobalSearch() {
 }
 
 // --------------------------------------------------
+// (دليل الهيئة الأكاديمية والبحث العربي الفوري)
+// --------------------------------------------------
+function normalizeArabicText(value = "") {
+  return String(value)
+    .normalize("NFKD")
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
+    .replace(/[أإآٱ]/g, "ا")
+    .replace(/ى/g, "ي")
+    .replace(/ؤ/g, "و")
+    .replace(/ئ/g, "ي")
+    .replace(/ة/g, "ه")
+    .toLowerCase()
+    .trim();
+}
+
+function getFacultyEntries() {
+  const entries = Array.isArray(AppState.config?.faculty) ? AppState.config.faculty : [];
+  return entries
+    .filter(entry => entry && entry.visible !== false)
+    .sort((a, b) => (Number(a.sortOrder) || 0) - (Number(b.sortOrder) || 0));
+}
+
+function makeElement(tag, className, text = "") {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text) element.textContent = text;
+  return element;
+}
+
+function renderFacultyPhone(phone) {
+  const wrapper = makeElement("div", "faculty-phone-row");
+  const normalizedPhone = String(phone || "").trim();
+  if (!normalizedPhone) {
+    wrapper.appendChild(makeElement("span", "faculty-phone-empty", "سيتم الإضافة لاحقاً"));
+    return wrapper;
+  }
+
+  const phoneLink = makeElement("a", "faculty-phone-link", normalizedPhone);
+  phoneLink.href = `tel:${normalizedPhone.replace(/[^+\d]/g, "")}`;
+  phoneLink.dir = "ltr";
+  const copyButton = makeElement("button", "faculty-copy-btn");
+  copyButton.type = "button";
+  copyButton.title = "نسخ الرقم";
+  copyButton.setAttribute("aria-label", `نسخ رقم ${normalizedPhone}`);
+  copyButton.innerHTML = '<i class="fa-regular fa-copy"></i>';
+  copyButton.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(normalizedPhone);
+      copyButton.innerHTML = '<i class="fa-solid fa-check"></i>';
+      setTimeout(() => { copyButton.innerHTML = '<i class="fa-regular fa-copy"></i>'; }, 1200);
+    } catch {
+      window.prompt("انسخ الرقم:", normalizedPhone);
+    }
+  });
+  wrapper.append(phoneLink, copyButton);
+  return wrapper;
+}
+
+function createFacultyCard(entry) {
+  const card = makeElement("article", "faculty-card");
+  card.id = entry.id || `faculty-${normalizeArabicText(entry.name).replace(/\s+/g, "-")}`;
+  const header = makeElement("div", "faculty-card-header");
+  const avatar = makeElement("div", "faculty-avatar");
+  avatar.innerHTML = '<i class="fa-solid fa-user-tie"></i>';
+  const meta = makeElement("div", "faculty-card-meta");
+  meta.append(
+    makeElement("h3", "faculty-name", entry.name || "بدون اسم"),
+    makeElement("span", "faculty-role", entry.role || "الهيئة الأكاديمية للتخصص")
+  );
+  header.append(avatar, meta);
+
+  const details = makeElement("div", "faculty-card-details");
+  details.append(renderFacultyPhone(entry.phone));
+  if (entry.note) details.append(makeElement("p", "faculty-note", entry.note));
+  card.append(header, details);
+  return card;
+}
+
+function renderFacultySuggestions(query) {
+  const suggestions = document.getElementById("facultySearchSuggestions");
+  if (!suggestions) return;
+  suggestions.replaceChildren();
+  const normalizedQuery = normalizeArabicText(query);
+  if (!normalizedQuery) {
+    suggestions.style.display = "none";
+    return;
+  }
+
+  const matches = getFacultyEntries()
+    .filter(entry => normalizeArabicText(`${entry.name} ${entry.role || ""} ${entry.phone || ""}`).includes(normalizedQuery))
+    .slice(0, 8);
+  if (!matches.length) {
+    suggestions.appendChild(makeElement("div", "faculty-suggestion-empty", "لا توجد نتائج مطابقة"));
+  } else {
+    matches.forEach(entry => {
+      const item = makeElement("button", "faculty-suggestion-item");
+      item.type = "button";
+      item.setAttribute("role", "option");
+      const text = makeElement("span", "faculty-suggestion-text");
+      text.append(makeElement("strong", "faculty-suggestion-name", entry.name || "بدون اسم"), makeElement("small", "faculty-suggestion-role", entry.role || "الهيئة الأكاديمية"));
+      item.append(text, makeElement("span", "faculty-suggestion-phone", entry.phone || "بدون رقم"));
+      item.addEventListener("click", () => {
+        const input = document.getElementById("facultySearchInput");
+        if (input) input.value = entry.name || "";
+        suggestions.style.display = "none";
+        renderFacultyContacts(entry.name || "");
+        requestAnimationFrame(() => document.getElementById(entry.id)?.scrollIntoView({ behavior: "smooth", block: "center" }));
+      });
+      suggestions.appendChild(item);
+    });
+  }
+  suggestions.style.display = "block";
+}
+
+function renderFacultyContacts(query = "") {
+  const grid = document.getElementById("facultyGrid");
+  const count = document.getElementById("facultyResultsCount");
+  if (!grid) return;
+  const normalizedQuery = normalizeArabicText(query);
+  const entries = getFacultyEntries().filter(entry => {
+    if (!normalizedQuery) return true;
+    return normalizeArabicText(`${entry.name} ${entry.role || ""} ${entry.department || ""} ${entry.phone || ""}`).includes(normalizedQuery);
+  });
+
+  if (count) count.textContent = `${entries.length} من ${getFacultyEntries().length} جهة أكاديمية`;
+  grid.replaceChildren();
+  if (!entries.length) {
+    const empty = makeElement("div", "empty-state");
+    empty.append(makeElement("i", "fa-solid fa-magnifying-glass state-icon-huge"), makeElement("h4", "state-title", "لا توجد نتائج"), makeElement("p", "state-subtitle", "جرّب كتابة الاسم بطريقة مختلفة."));
+    grid.appendChild(empty);
+    return;
+  }
+  entries.forEach(entry => grid.appendChild(createFacultyCard(entry)));
+}
+
+function setupFacultySearch() {
+  const input = document.getElementById("facultySearchInput");
+  const clearButton = document.getElementById("clearFacultySearchBtn");
+  if (!input || !clearButton) return;
+  input.addEventListener("input", event => {
+    const query = event.target.value;
+    clearButton.style.display = query.trim() ? "flex" : "none";
+    renderFacultySuggestions(query);
+    renderFacultyContacts(query);
+  });
+  clearButton.addEventListener("click", () => {
+    input.value = "";
+    clearButton.style.display = "none";
+    renderFacultySuggestions("");
+    renderFacultyContacts("");
+    input.focus();
+  });
+  document.addEventListener("click", event => {
+    if (!event.target.closest(".faculty-search-box")) {
+      const suggestions = document.getElementById("facultySearchSuggestions");
+      if (suggestions) suggestions.style.display = "none";
+    }
+  });
+}
+
+// --------------------------------------------------
 // (تصغير Header عند التمرير على الجوال)
 // --------------------------------------------------
 function setupHeaderScrollBehavior() {
@@ -329,25 +508,22 @@ function toggleTheme() {
 function toggleSidebar() {
   const sidebar = document.getElementById("sidebar");
   if (!sidebar) return;
-  
+
   if (window.innerWidth <= 768) {
-    // Mobile Drawer style toggle
-    sidebar.classList.toggle("active-mobile");
-  } else {
-    // Desktop collapsible style toggle
-    const toggleBtn = document.getElementById("toggleSidebarBtn");
-    const toggleIcon = toggleBtn ? toggleBtn.querySelector(".toggle-icon") : null;
-    const isCollapsed = sidebar.classList.toggle("collapsed");
-    
-    // Rotate icon when toggling
-    if (toggleIcon) {
-      if (isCollapsed) {
-        toggleIcon.style.transform = "rotate(180deg)";
-      } else {
-        toggleIcon.style.transform = "rotate(0deg)";
-      }
-    }
+    // Mobile drawer toggle.
+    const isOpen = sidebar.classList.toggle("active-mobile");
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    mobileMenuBtn?.setAttribute("aria-expanded", String(isOpen));
+    return;
   }
+
+  // Desktop collapse toggle: keep the button inside the collapsed sidebar so it can always reopen it.
+  const toggleBtn = document.getElementById("toggleSidebarBtn");
+  const toggleIcon = toggleBtn?.querySelector(".toggle-icon");
+  const isCollapsed = !sidebar.classList.contains("collapsed");
+  sidebar.classList.toggle("collapsed", isCollapsed);
+  toggleBtn?.setAttribute("aria-expanded", String(!isCollapsed));
+  if (toggleIcon) toggleIcon.style.transform = isCollapsed ? "rotate(180deg)" : "rotate(0deg)";
 }
 
 // Add Back Button Handler
@@ -361,14 +537,33 @@ function setupBackButton() {
 }
 
 function goBack() {
+  // داخل المستكشف: الرجوع خطوة واحدة في مسار المجلدات قبل مغادرة المادة.
+  if (AppState.activeView === "explorer" && AppState.currentCourseCode && AppState.explorerFolderPath.length > 0) {
+    AppState.explorerFolderPath.pop();
+    const courseDetails = getCourseDetails(AppState.currentCourseCode);
+    const courseConfig = getCourseConfig(AppState.currentCourseCode);
+    const parentNode = AppState.explorerFolderPath[AppState.explorerFolderPath.length - 1];
+    const parentId = parentNode?.id || courseConfig?.folderId;
+    const parentName = parentNode?.name || courseDetails.course?.name || "المجلد الرئيسي";
+    if (parentId) fetchFolderItems(parentId, parentName);
+    updateBackButtonVisibility();
+    return;
+  }
+
+  // بعد الوصول إلى جذر المادة، استخدم تاريخ الصفحات خطوة واحدة فقط.
   if (AppState.navigationHistory.length > 1) {
-    AppState.navigationHistory.pop(); // Remove current
+    AppState.navigationHistory.pop();
     const previousView = AppState.navigationHistory[AppState.navigationHistory.length - 1];
     navigateToView(previousView, { clearCourse: true, skipHistory: true });
-  } else if (AppState.currentCourseCode) {
-    // If in explorer with course, go back to explorer list
+    return;
+  }
+
+  if (AppState.currentCourseCode) {
     AppState.currentCourseCode = null;
+    AppState.currentFolderId = null;
+    AppState.explorerFolderPath = [];
     updateExplorerDisplay();
+    updateBackButtonVisibility();
   }
 }
 
@@ -389,6 +584,7 @@ function setupEventListeners() {
   const mobileMenuBtn = document.getElementById("mobileMenuBtn");
   
   if (toggleSidebarBtn) {
+    toggleSidebarBtn.setAttribute("aria-expanded", "true");
     toggleSidebarBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       toggleSidebar();
@@ -535,8 +731,9 @@ function navigateToView(viewName, options = {}) {
     AppState.currentCourseCode = null;
   }
   
-  // Add to history only if not skipping history
-  if (!options.skipHistory && !AppState.navigationHistory.includes(viewName)) {
+  // Keep a sequential page history; duplicate consecutive clicks are ignored only.
+  const lastView = AppState.navigationHistory[AppState.navigationHistory.length - 1];
+  if (!options.skipHistory && lastView !== viewName) {
     AppState.navigationHistory.push(viewName);
   }
   
@@ -581,8 +778,8 @@ function handleNavigationFromHash() {
     }
   } else {
     const viewName = hash.replace("#/", "");
-    if (["home", "dashboard", "explorer", "contacts"].includes(viewName)) {
-      navigateToView(viewName);
+    if (["home", "dashboard", "explorer", "contacts", "faculty"].includes(viewName)) {
+      navigateToView(viewName, { skipHistory: true });
     } else {
       navigateToView("home");
     }
@@ -592,15 +789,47 @@ function handleNavigationFromHash() {
 // --------------------------------------------------
 // (تعبئة القوائم وعناصر الاختيار)
 // --------------------------------------------------
+function getEffectiveCurriculum() {
+  const curriculum = JSON.parse(JSON.stringify(CURRICULUM_DATABASE));
+  const customCatalog = Array.isArray(AppState.config?.catalog) ? AppState.config.catalog : [];
+  customCatalog.forEach(course => {
+    if (!course?.code || !course?.levelKey || !course?.semesterKey) return;
+    const level = curriculum[course.levelKey] || {
+      name: course.levelName || course.levelKey,
+      semesters: {}
+    };
+    const semester = level.semesters[course.semesterKey] || {
+      name: course.semesterName || course.semesterKey,
+      courses: []
+    };
+    if (!semester.courses.some(existing => existing.code === course.code)) {
+      semester.courses.push({ code: course.code, name: course.name || course.code, hours: Number(course.hours) || 0 });
+    }
+    level.semesters[course.semesterKey] = semester;
+    curriculum[course.levelKey] = level;
+  });
+  return curriculum;
+}
+
+function getCourseConfig(courseCode) {
+  return AppState.config?.courses?.[courseCode] || null;
+}
+
+function isCourseAvailable(courseCode) {
+  const courseConfig = getCourseConfig(courseCode);
+  return Boolean(courseConfig && courseConfig.available !== false && String(courseConfig.folderId || "").trim());
+}
+
 function populateCoursesDropdown() {
   const dropdown = document.getElementById("courseSelectDropdown");
   dropdown.innerHTML = '<option value="disabled selected">-- اختر مادة لتصفح ملفاتها --</option>';
+  const curriculum = getEffectiveCurriculum();
   
-  Object.keys(CURRICULUM_DATABASE).forEach(levelKey => {
-    const semesters = CURRICULUM_DATABASE[levelKey].semesters;
+  Object.keys(curriculum).forEach(levelKey => {
+    const semesters = curriculum[levelKey].semesters;
     Object.keys(semesters).forEach(semKey => {
       semesters[semKey].courses.forEach(course => {
-        const isAvailable = AppState.config && AppState.config.courses && AppState.config.courses[course.code];
+        const isAvailable = isCourseAvailable(course.code);
         const option = document.createElement("option");
         option.value = course.code;
         option.textContent = `${course.name} (${course.code})${isAvailable ? "" : " - غير متوفر"}`;
@@ -615,8 +844,9 @@ function populateCoursesDropdown() {
 
 function getAllCourseEntries() {
   const entries = [];
-  Object.keys(CURRICULUM_DATABASE).forEach(levelKey => {
-    const levelData = CURRICULUM_DATABASE[levelKey];
+  const curriculum = getEffectiveCurriculum();
+  Object.keys(curriculum).forEach(levelKey => {
+    const levelData = curriculum[levelKey];
     Object.keys(levelData.semesters).forEach(semKey => {
       const semData = levelData.semesters[semKey];
       semData.courses.forEach(course => {
@@ -628,7 +858,7 @@ function getAllCourseEntries() {
           levelName: levelData.name,
           semesterKey: semKey,
           semesterName: semData.name,
-          available: AppState.config && AppState.config.courses && AppState.config.courses[course.code]
+          available: isCourseAvailable(course.code)
         });
       });
     });
@@ -848,9 +1078,10 @@ function updateExplorerDisplay() {
 function renderDashboard() {
   const levelsGrid = document.getElementById("levelsGrid");
   levelsGrid.innerHTML = ""; // Clear loader
-
-  Object.keys(CURRICULUM_DATABASE).forEach((levelKey, index) => {
-    const levelData = CURRICULUM_DATABASE[levelKey];
+  const curriculum = getEffectiveCurriculum();
+  
+  Object.keys(curriculum).forEach((levelKey, index) => {
+    const levelData = curriculum[levelKey];
     
     // Create level card container
     const levelRow = document.createElement("div");
@@ -894,7 +1125,7 @@ function renderDashboard() {
       coursesGridList.className = "courses-grid-list";
 
       semData.courses.forEach(course => {
-        const isCourseActive = AppState.config && AppState.config.courses && AppState.config.courses[course.code];
+        const isCourseActive = isCourseAvailable(course.code);
         const courseCard = document.createElement("a");
         
         if (isCourseActive) {
@@ -952,14 +1183,15 @@ function getCourseDetails(courseCode) {
   let matchedCourse = null;
   let matchedLevel = null;
   let matchedSem = null;
+  const curriculum = getEffectiveCurriculum();
 
-  Object.keys(CURRICULUM_DATABASE).forEach(levelKey => {
-    const semesters = CURRICULUM_DATABASE[levelKey].semesters;
+  Object.keys(curriculum).forEach(levelKey => {
+    const semesters = curriculum[levelKey].semesters;
     Object.keys(semesters).forEach(semKey => {
       const course = semesters[semKey].courses.find(c => c.code === courseCode);
       if (course) {
         matchedCourse = course;
-        matchedLevel = CURRICULUM_DATABASE[levelKey].name;
+        matchedLevel = curriculum[levelKey].name;
         matchedSem = semesters[semKey].name;
       }
     });
@@ -970,7 +1202,7 @@ function getCourseDetails(courseCode) {
 
 function loadCourseInExplorer(courseCode) {
   const courseDetails = getCourseDetails(courseCode);
-  if (!courseDetails.course) {
+  if (!courseDetails.course || !isCourseAvailable(courseCode)) {
     navigateToView("dashboard");
     return;
   }
@@ -1024,6 +1256,7 @@ function loadCourseInExplorer(courseCode) {
 // Fetch files from real API or mock fallback
 async function fetchFolderItems(folderId, folderName) {
   const listContainer = document.getElementById("explorerItemsList");
+  AppState.currentFolderId = folderId;
   showLoadingInExplorer();
 
   // Update GDrive folders mapping for breadcrumbs
