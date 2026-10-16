@@ -147,7 +147,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     console.warn("Could not read config.json, running in default fallback demo mode", error);
     // Use fallback local state config
     AppState.config = {
-      googleDriveApiKey: "AIzaSyB0jKK9RjwLfSoPDr3_VdbwBUeQdbbf1wY",
+      googleDriveApiKey: "",
       demoMode: true,
       courses: {
         "ITCS1313": { "folderId": "1a_mock_discrete_math_folder_id", "tips": "الرياضيات المنفصلة هي لغة التفكير المنطقي للحاسوب. ركز جداً على المنطق ونظرية المجموعات." },
