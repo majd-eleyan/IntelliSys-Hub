@@ -116,6 +116,241 @@ const CURRICULUM_DATABASE = {
 
 
 // (إدارة حالة التطبيق)
+// --------------------------------------------------
+// (أدوات مساعدة: Google Drive / فلاتر الملفات / البحث داخل المساق)
+// --------------------------------------------------
+// بيانات المحاكاة لوضع Demo (كانت مستخدمة في الكود لكنها غير معرّفة، وهذا كان يسبب ReferenceError)
+const MOCK_DRIVE_DATA = {};
+
+const FOLDER_MIME = "application/vnd.google-apps.folder";
+const DRIVE_CACHE_TTL_MS = 5 * 60 * 1000; // مدة حفظ قوائم المجلدات مؤقتاً داخل الجلسة
+const DRIVE_PAGE_SIZE = 1000;             // أقصى حجم صفحة في Drive API (الافتراضي 100 كان يقطع الملفات)
+const INDEX_MAX_FOLDERS = 250;            // سقف عدد المجلدات التي يفحصها البحث داخل المساق
+const INDEX_CONCURRENCY = 4;              // عدد طلبات Drive المتوازية أثناء الفحص
+
+// الكلمات المفتاحية لكل فلتر. تتم المطابقة بعد توحيد الحروف العربية (أ/إ/آ، ة/ه، ى/ي، التشكيل).
+// الكلمة التي تبدأ بـ "=" تُطابق ككلمة كاملة فقط (مع أو بدون "ال").
+const CATEGORY_KEYWORDS = {
+  chapters: ["شباتر", "شابتر", "شبتر", "محاضر", "ملخص", "سلايد", "شرائح", "lecture", "chapter", "slide", "summar"],
+  exams: ["نماذج", "نموذج", "امتحان", "اختبار", "كويز", "exam", "midterm", "final", "quiz"],
+  homeworks: ["واجب", "حلول", "=حل", "homework", "assignment", "solution"],
+  book: ["كتاب", "مرجع", "book", "reference"]
+};
+
+function escapeHTML(value = "") {
+  return String(value).replace(/[&<>"']/g, ch => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[ch]));
+}
+
+function isDemoMode() {
+  const cfg = AppState.config || {};
+  const key = cfg.googleDriveApiKey || "";
+  return Boolean(cfg.demoMode) || !key || key.includes("YourMockApiKey");
+}
+
+function matchesCategoryText(text, category) {
+  const keywords = CATEGORY_KEYWORDS[category];
+  if (!keywords) return false;
+  const normalized = normalizeArabicText(text || "");
+  const words = normalized.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  return keywords.some(raw => {
+    const exactWord = raw.startsWith("=");
+    const keyword = normalizeArabicText(exactWord ? raw.slice(1) : raw);
+    if (exactWord) return words.some(word => word === keyword || word === "ال" + keyword);
+    return normalized.includes(keyword);
+  });
+}
+
+// تطابق عنصر واحد (اسمه فقط) مع فلتر معيّن، مع قاعدة الحجم القديمة لـ "كتاب المساق"
+function matchesCategoryItem(item, category) {
+  const isFolder = item.mimeType === FOLDER_MIME;
+  if (category === "book" && !isFolder && Number(item.size) > 15 * 1024 * 1024) return true;
+  return matchesCategoryText(item.name || "", category);
+}
+
+// تطابق عنصر مع فلتر حسب اسمه أو اسم أي مجلد في مساره (يُستخدم مع فهرس المساق)
+function matchesCategoryPath(item, category) {
+  if (matchesCategoryItem(item, category)) return true;
+  return (item._path || []).some(node => matchesCategoryText(node.name, category));
+}
+
+function matchesSearchWords(item, words) {
+  if (!words.length) return false;
+  const haystack = normalizeArabicText([item.name, ...(item._path || []).map(node => node.name)].join(" "));
+  return words.every(word => haystack.includes(word));
+}
+
+function courseMatchesQuery(course, rawQuery) {
+  const query = normalizeArabicText(rawQuery || "");
+  if (!query) return true;
+  return [course.name, course.code, course.levelName, course.semesterName]
+    .some(value => normalizeArabicText(value || "").includes(query));
+}
+
+// رقم عملية العرض: يمنع نتيجة قديمة (وصلت متأخرة) من استبدال نتيجة أحدث
+function beginRender() {
+  AppState.renderToken += 1;
+  return AppState.renderToken;
+}
+
+function isStaleRender(token) {
+  return token !== AppState.renderToken || AppState.activeView !== "explorer" || !AppState.currentCourseCode;
+}
+
+function setActiveCategoryUI(category) {
+  AppState.activeCategory = category;
+  document.querySelectorAll(".category-tab").forEach(tab => {
+    tab.classList.toggle("active", tab.getAttribute("data-type") === category);
+  });
+}
+
+function clearFileSearchInput() {
+  AppState.searchQuery = "";
+  const input = document.getElementById("fileSearchInput");
+  const clearBtn = document.getElementById("clearSearchBtn");
+  if (input) input.value = "";
+  if (clearBtn) clearBtn.style.display = "none";
+}
+
+function getDownloadUrl(item) {
+  if (isDemoMode()) return "#";
+  const id = encodeURIComponent(item.id);
+  // ملفات Google Docs/Slides/Sheets الأصلية لا تُحمّل بالرابط العادي، فتُصدَّر
+  switch (item.mimeType) {
+    case "application/vnd.google-apps.document":
+      return `https://docs.google.com/document/d/${id}/export?format=pdf`;
+    case "application/vnd.google-apps.presentation":
+      return `https://docs.google.com/presentation/d/${id}/export/pdf`;
+    case "application/vnd.google-apps.spreadsheet":
+      return `https://docs.google.com/spreadsheets/d/${id}/export?format=xlsx`;
+    default:
+      return `https://docs.google.com/uc?export=download&id=${item.id}`;
+  }
+}
+
+// جلب محتوى مجلد واحد (مع كل الصفحات + فحص الأخطاء + تخزين مؤقت قصير)
+async function listFolder(folderId, { force = false } = {}) {
+  const key = String(folderId);
+
+  if (isDemoMode()) {
+    return (MOCK_DRIVE_DATA[key] || []).map(item => ({ ...item }));
+  }
+
+  const cached = AppState.folderCache.get(key);
+  if (!force && cached && Date.now() - cached.time < DRIVE_CACHE_TTL_MS) {
+    return cached.items.map(item => ({ ...item }));
+  }
+
+  const apiKey = AppState.config.googleDriveApiKey;
+  const query = `'${folderId}' in parents and trashed=false`;
+  let items = [];
+  let pageToken = "";
+
+  do {
+    const url = "https://www.googleapis.com/drive/v3/files"
+      + "?q=" + encodeURIComponent(query)
+      + "&fields=" + encodeURIComponent("nextPageToken,files(id,name,mimeType,size,modifiedTime)")
+      + "&orderBy=" + encodeURIComponent("folder,name")
+      + "&pageSize=" + DRIVE_PAGE_SIZE
+      + (pageToken ? "&pageToken=" + encodeURIComponent(pageToken) : "")
+      + "&key=" + encodeURIComponent(apiKey);
+
+    const response = await fetch(url);
+    let data = null;
+    try { data = await response.json(); } catch (error) { data = null; }
+
+    if (!response.ok || !data || data.error) {
+      const message = (data && data.error && data.error.message) || `HTTP ${response.status}`;
+      throw new Error("Google Drive API error: " + message);
+    }
+
+    items = items.concat(data.files || []);
+    pageToken = data.nextPageToken || "";
+  } while (pageToken);
+
+  AppState.folderCache.set(key, { time: Date.now(), items });
+  return items.map(item => ({ ...item }));
+}
+
+// فهرس ملفات المساق كاملاً (كل المجلدات الفرعية)، يُبنى مرة واحدة عند أول بحث ويُحفظ مؤقتاً
+function getCourseIndex(courseCode, onUpdate) {
+  const courseConfig = getCourseConfig(courseCode);
+  const rootId = String((courseConfig && courseConfig.folderId) || "").trim();
+  let index = AppState.courseIndexes[courseCode];
+  const fresh = index && !index.error && Date.now() - index.time < DRIVE_CACHE_TTL_MS;
+
+  if (!fresh) {
+    index = { time: Date.now(), items: [], scanned: 0, done: false, error: null, lastError: null, truncated: false, listeners: new Set() };
+    AppState.courseIndexes[courseCode] = index;
+    crawlCourse(index, rootId);
+  }
+
+  if (onUpdate) index.listeners.add(onUpdate);
+  return index;
+}
+
+async function crawlCourse(index, rootId) {
+  const queue = [{ id: rootId, path: [] }];
+  let scanned = 0;
+  let active = 0;
+
+  const notify = () => {
+    index.listeners.forEach(listener => {
+      try { listener(index); } catch (error) { console.warn("index listener failed", error); }
+    });
+  };
+
+  const worker = async () => {
+    while (true) {
+      if (scanned >= INDEX_MAX_FOLDERS) break;
+      const node = queue.shift();
+      if (!node) {
+        if (active === 0) break;
+        await new Promise(resolve => setTimeout(resolve, 25));
+        continue;
+      }
+      active += 1;
+      scanned += 1;
+      try {
+        const children = await listFolder(node.id);
+        children.forEach(child => {
+          index.items.push({ ...child, _path: node.path });
+          if (child.mimeType === FOLDER_MIME) {
+            queue.push({ id: child.id, path: [...node.path, { id: child.id, name: child.name }] });
+          }
+        });
+      } catch (error) {
+        index.lastError = error;
+        console.error("Course index: failed to read a folder", error);
+      } finally {
+        active -= 1;
+      }
+      index.scanned = scanned;
+      notify();
+    }
+  };
+
+  await Promise.all(Array.from({ length: INDEX_CONCURRENCY }, worker));
+  if (queue.length > 0) {
+    index.truncated = true;
+    console.warn("Course index stopped at the folder limit; some subfolders were not scanned.");
+  }
+  if (index.items.length === 0 && index.lastError) index.error = index.lastError;
+  index.done = true;
+  notify();
+}
+
+function goToCourseRoot() {
+  const courseCode = AppState.currentCourseCode;
+  const courseConfig = getCourseConfig(courseCode);
+  const courseDetails = getCourseDetails(courseCode);
+  if (!courseConfig || !String(courseConfig.folderId || "").trim()) return;
+  AppState.explorerFolderPath = [];
+  fetchFolderItems(String(courseConfig.folderId).trim(), (courseDetails.course && courseDetails.course.name) || courseCode);
+  updateBackButtonVisibility();
+}
+
 const AppState = {
   config: null,
   activeView: "home",
@@ -127,7 +362,11 @@ const AppState = {
   activeCategory: "level1",
   availableCourseFiles: [], // Cache of files in current course
   googleDriveFoldersMap: {}, // Store resolved names and IDs
-  siteData: null
+  siteData: null,
+  folderCache: new Map(), // قوائم المجلدات المحفوظة مؤقتاً (Google Drive)
+  courseIndexes: {},      // فهرس ملفات كل مساق (للبحث داخل المساق)
+  renderToken: 0,         // رقم آخر عملية عرض (لتجاهل النتائج القديمة)
+  folderLoadToken: 0      // رقم عملية تحميل المجلد الجارية (0 = لا يوجد)
 };
 
 // --------------------------------------------------
@@ -172,7 +411,8 @@ document.addEventListener("DOMContentLoaded", async () => {
       AppState.config = {
         ...AppState.config,
         courses: { ...(AppState.config.courses || {}), ...(AppState.siteData.courses || {}) },
-        faculty: Array.isArray(AppState.siteData.faculty) ? AppState.siteData.faculty : []
+        faculty: Array.isArray(AppState.siteData.faculty) ? AppState.siteData.faculty : [],
+        catalog: Array.isArray(AppState.siteData.catalog) ? AppState.siteData.catalog : AppState.config.catalog
       };
     }
   } catch (error) {
@@ -226,8 +466,9 @@ function setupGlobalSearch() {
     if (query.length > 0) {
       // Show search results dropdown
       const allCourses = getAllCourseEntries();
+      const normalizedQuery = normalizeArabicText(query);
       const filteredCourses = allCourses.filter(course => {
-        return course.name.toLowerCase().includes(query.toLowerCase())
+        return normalizeArabicText(course.name).includes(normalizedQuery)
           || course.code.toLowerCase().includes(query.toLowerCase());
       }).slice(0, 8); // Limit to 8 results
 
@@ -241,8 +482,8 @@ function setupGlobalSearch() {
               <i class="fa-solid ${course.available ? "fa-check-circle" : "fa-lock"}"></i>
             </div>
             <div class="result-content">
-              <div class="result-name">${course.name}</div>
-              <div class="result-code">${course.code} • ${course.levelName}</div>
+              <div class="result-name">${escapeHTML(course.name)}</div>
+              <div class="result-code">${escapeHTML(course.code)} • ${escapeHTML(course.levelName)}</div>
             </div>
           `;
           if (course.available) {
@@ -265,10 +506,10 @@ function setupGlobalSearch() {
       searchResultsDropdown.style.display = "none";
     }
 
-    // If in explorer and course selected, apply file search
+    // داخل صفحة المساق: بحث الملفات صار من صندوق "ابحث عن ملف" الخاص بالمساق،
+    // فشريط الرأس يبقى للبحث عن المواد فقط.
     if (AppState.activeView === "explorer" && AppState.currentCourseCode) {
-      AppState.searchQuery = query.toLowerCase();
-      applyFiltersAndSearch();
+      // لا شيء
     }
     // If in home, apply course search
     else if (AppState.activeView === "home") {
@@ -283,8 +524,7 @@ function setupGlobalSearch() {
     searchResultsDropdown.style.display = "none";
     
     if (AppState.activeView === "explorer" && AppState.currentCourseCode) {
-      AppState.searchQuery = "";
-      applyFiltersAndSearch();
+      // لا شيء (بحث الملفات منفصل عن شريط الرأس)
     } else if (AppState.activeView === "home") {
       document.getElementById("homeSearchInput").value = "";
       renderHomeCoursesList();
@@ -540,6 +780,7 @@ function goBack() {
   // داخل المستكشف: الرجوع خطوة واحدة في مسار المجلدات قبل مغادرة المادة.
   if (AppState.activeView === "explorer" && AppState.currentCourseCode && AppState.explorerFolderPath.length > 0) {
     AppState.explorerFolderPath.pop();
+    if (AppState.explorerFolderPath.length === 0) setActiveCategoryUI("all");
     const courseDetails = getCourseDetails(AppState.currentCourseCode);
     const courseConfig = getCourseConfig(AppState.currentCourseCode);
     const parentNode = AppState.explorerFolderPath[AppState.explorerFolderPath.length - 1];
@@ -645,22 +886,27 @@ function setupEventListeners() {
   const catTabs = document.querySelectorAll(".category-tab");
   catTabs.forEach(tab => {
     tab.addEventListener("click", () => {
-      catTabs.forEach(t => t.classList.remove("active"));
-      tab.classList.add("active");
-      
-      AppState.activeCategory = tab.getAttribute("data-type");
+      const previousCategory = AppState.activeCategory;
+      setActiveCategoryUI(tab.getAttribute("data-type"));
+
+      // "الكل" بعد ما كنا داخل فلتر (مجلد) = العودة لجذر المساق
+      if (AppState.activeCategory === "all" && previousCategory !== "all" && !AppState.searchQuery && AppState.currentCourseCode) {
+        goToCourseRoot();
+        return;
+      }
       applyFiltersAndSearch();
     });
   });
 
-  // File Search bar filtering
+  // File Search bar: يبحث في ملفات المساق الحالي كلها (بما فيها المجلدات الفرعية)
   const searchInput = document.getElementById("fileSearchInput");
   const clearBtn = document.getElementById("clearSearchBtn");
-  
+  let fileSearchTimer = null;
+
   if (searchInput) {
     searchInput.addEventListener("input", (e) => {
       AppState.searchQuery = e.target.value.trim().toLowerCase();
-      
+
       if (AppState.searchQuery.length > 0) {
         clearBtn.style.display = "flex";
       } else {
@@ -668,13 +914,15 @@ function setupEventListeners() {
       }
 
       if (AppState.currentCourseCode) {
-        applyFiltersAndSearch();
+        clearTimeout(fileSearchTimer);
+        fileSearchTimer = setTimeout(applyFiltersAndSearch, 150);
       } else {
         renderExplorerCourseBrowser();
       }
     });
 
     clearBtn.addEventListener("click", () => {
+      clearTimeout(fileSearchTimer);
       searchInput.value = "";
       AppState.searchQuery = "";
       clearBtn.style.display = "none";
@@ -700,6 +948,14 @@ function setupEventListeners() {
       }
     });
   }
+
+  // إغلاق نافذة المعاينة بزر Escape
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      const modal = document.getElementById("previewModal");
+      if (modal && modal.classList.contains("active")) closeModal();
+    }
+  });
 
   // Close mobile sidebar when clicking on main content area
   const mainLayout = document.querySelector(".main-layout");
@@ -757,8 +1013,10 @@ function navigateToView(viewName, options = {}) {
     }
   });
 
-  // Update hash
-  window.location.hash = `#/${viewName}`;
+  // Update hash (يمكن تخطيه عندما يضبط المستدعي رابط المساق بنفسه)
+  if (!options.skipHash) {
+    window.location.hash = `#/${viewName}`;
+  }
   
   updateExplorerDisplay();
   updateBackButtonVisibility();
@@ -775,6 +1033,9 @@ function handleNavigationFromHash() {
     // Only load if it's different from currently loaded course
     if (AppState.currentCourseCode !== courseCode) {
       loadCourseInExplorer(courseCode);
+    } else if (AppState.activeView !== "explorer") {
+      // نفس المساق لكن الواجهة على صفحة أخرى (مثلاً بعد زر الرجوع/التقدم في المتصفح)
+      navigateToView("explorer", { clearCourse: false, skipHistory: true, skipHash: true });
     }
   } else {
     const viewName = hash.replace("#/", "");
@@ -879,12 +1140,7 @@ function renderHomeCoursesList() {
   }
 
   if (query) {
-    courses = courses.filter(course => {
-      return course.name.toLowerCase().includes(query)
-        || course.code.toLowerCase().includes(query)
-        || course.levelName.toLowerCase().includes(query)
-        || course.semesterName.toLowerCase().includes(query);
-    });
+    courses = courses.filter(course => courseMatchesQuery(course, query));
   }
 
   if (sortBy === "name") {
@@ -924,9 +1180,9 @@ function renderHomeCoursesList() {
     card.innerHTML = `
       <div class="course-search-card-main">
         <div>
-          <span class="course-code-tag">${course.code}</span>
-          <h4>${course.name}</h4>
-          <p>${course.levelName} - ${course.semesterName}</p>
+          <span class="course-code-tag">${escapeHTML(course.code)}</span>
+          <h4>${escapeHTML(course.name)}</h4>
+          <p>${escapeHTML(course.levelName)} - ${escapeHTML(course.semesterName)}</p>
         </div>
         <span class="course-hours-badge-small">${course.hours} ساعات</span>
       </div>
@@ -948,12 +1204,7 @@ function renderExplorerCourseBrowser() {
   let courses = getAllCourseEntries();
 
   if (query) {
-    courses = courses.filter(course => {
-      return course.name.toLowerCase().includes(query)
-        || course.code.toLowerCase().includes(query)
-        || course.levelName.toLowerCase().includes(query)
-        || course.semesterName.toLowerCase().includes(query);
-    });
+    courses = courses.filter(course => courseMatchesQuery(course, query));
   }
 
   courses.sort((a, b) => {
@@ -983,9 +1234,9 @@ function renderExplorerCourseBrowser() {
     courseCard.innerHTML = `
       <div class="course-browser-card-meta">
         <div>
-          <span class="course-code-tag">${course.code}</span>
-          <h4>${course.name}</h4>
-          <small>${course.levelName} - ${course.semesterName}</small>
+          <span class="course-code-tag">${escapeHTML(course.code)}</span>
+          <h4>${escapeHTML(course.name)}</h4>
+          <small>${escapeHTML(course.levelName)} - ${escapeHTML(course.semesterName)}</small>
         </div>
         <span class="course-status-badge">${course.available ? "افتح المستكشف" : "غير متوفر"}</span>
       </div>
@@ -1066,7 +1317,7 @@ function updateExplorerDisplay() {
   }
 
   if (hasCourseSelected) {
-    applyFiltersAndSearch();
+    if (AppState.activeView === "explorer") applyFiltersAndSearch();
   } else {
     renderExplorerCourseBrowser();
   }
@@ -1134,8 +1385,8 @@ function renderDashboard() {
           
           courseCard.innerHTML = `
             <div class="course-info-group">
-              <span class="course-code-tag">${course.code}</span>
-              <span class="course-name-label">${course.name}</span>
+              <span class="course-code-tag">${escapeHTML(course.code)}</span>
+              <span class="course-name-label">${escapeHTML(course.name)}</span>
               <span class="course-hours-badge-small">${course.hours} ساعات</span>
             </div>
             <div class="course-card-actions">
@@ -1153,8 +1404,8 @@ function renderDashboard() {
           courseCard.className = "course-card locked-course tooltip-container";
           courseCard.innerHTML = `
             <div class="course-info-group">
-              <span class="course-code-tag">${course.code}</span>
-              <span class="course-name-label">${course.name}</span>
+              <span class="course-code-tag">${escapeHTML(course.code)}</span>
+              <span class="course-name-label">${escapeHTML(course.name)}</span>
               <span class="course-hours-badge-small">${course.hours} ساعات</span>
             </div>
             <div class="course-card-actions">
@@ -1208,9 +1459,11 @@ function loadCourseInExplorer(courseCode) {
   }
 
   AppState.currentCourseCode = courseCode;
-  AppState.activeCategory = "all";
   AppState.searchQuery = "";
   AppState.explorerFolderPath = []; // Reset folder navigation when loading new course
+  AppState.availableCourseFiles = [];
+  setActiveCategoryUI("all");  // يرجع الفلتر المظلل إلى "الكل" عند تغيير المساق
+  clearFileSearchInput();      // ويمسح نص البحث القديم
 
   // Set dropdown to selected course
   const courseDropdown = document.getElementById("courseSelectDropdown");
@@ -1235,7 +1488,12 @@ function loadCourseInExplorer(courseCode) {
     adviceCard.style.display = "none";
   }
 
-  // Load root folder
+  // Update view and hash (سجل واحد فقط في تاريخ المتصفح)
+  AppState.activeView = "explorer";
+  navigateToView("explorer", { clearCourse: false, skipHash: true });
+  window.location.hash = `#/explorer/course/${courseCode}`;
+
+  // Load root folder (بعد تجهيز الصفحة حتى لا تُمسح رسالة التحميل أو الرسالة الخاصة)
   if (!courseConfig || !courseConfig.folderId || !String(courseConfig.folderId).trim()) {
     AppState.currentFolderId = null;
     AppState.availableCourseFiles = [];
@@ -1245,17 +1503,14 @@ function loadCourseInExplorer(courseCode) {
     AppState.currentFolderId = String(courseConfig.folderId).trim();
     fetchFolderItems(AppState.currentFolderId, courseDetails.course.name);
   }
-  
-  // Update view hash and navigate
-  AppState.activeView = "explorer";
-  navigateToView("explorer", { clearCourse: false });
-  window.location.hash = `#/explorer/course/${courseCode}`;
+
   updateBackButtonVisibility();
 }
 
 // Fetch files from real API or mock fallback
 async function fetchFolderItems(folderId, folderName) {
-  const listContainer = document.getElementById("explorerItemsList");
+  const token = beginRender();
+  AppState.folderLoadToken = token;
   AppState.currentFolderId = folderId;
   showLoadingInExplorer();
 
@@ -1265,35 +1520,25 @@ async function fetchFolderItems(folderId, folderName) {
   // Render dynamic breadcrumbs path
   renderBreadcrumbs(folderId);
 
-  const isDemoMode = AppState.config.demoMode || !AppState.config.googleDriveApiKey || AppState.config.googleDriveApiKey.includes("YourMockApiKey");
-  
-  if (isDemoMode) {
-    // Enable visual warning banner
-    document.getElementById("demoAlertBanner").style.display = "flex";
-    
-    // Simulate API delay for premium feel
-    setTimeout(() => {
-      const mockItems = MOCK_DRIVE_DATA[folderId] || [];
-      AppState.availableCourseFiles = mockItems;
-      renderExplorerItems(mockItems);
-    }, 450);
-  } else {
-    document.getElementById("demoAlertBanner").style.display = "none";
-    
-    try {
-      const apiKey = AppState.config.googleDriveApiKey;
-      const url = `https://www.googleapis.com/drive/v3/files?q='${folderId}'+in+parents+and+trashed=false&fields=files(id,name,mimeType,size,modifiedTime)&orderBy=folder,name&key=${apiKey}`;
-      
-      const response = await fetch(url);
-      if (!response.ok) throw new Error("Google Drive API response was not OK");
-      
-      const data = await response.json();
-      AppState.availableCourseFiles = data.files || [];
-      renderExplorerItems(AppState.availableCourseFiles);
-    } catch (error) {
-      console.error("API error fetching Google Drive files:", error);
-      renderErrorState("فشل جلب الملفات   ", " تحقق من الاتصال بالإنترنت.");
-    }
+  const demo = isDemoMode();
+  const demoBanner = document.getElementById("demoAlertBanner");
+  if (demoBanner) demoBanner.style.display = demo ? "flex" : "none";
+
+  try {
+    // Simulate API delay for premium feel (Demo Mode فقط)
+    if (demo) await new Promise(resolve => setTimeout(resolve, 450));
+
+    const items = await listFolder(folderId);
+    if (isStaleRender(token)) return;
+
+    AppState.availableCourseFiles = items;
+    renderExplorerItems(items);
+  } catch (error) {
+    if (isStaleRender(token)) return;
+    console.error("API error fetching Google Drive files:", error);
+    renderErrorState("فشل جلب الملفات   ", " تحقق من الاتصال بالإنترنت.");
+  } finally {
+    if (AppState.folderLoadToken === token) AppState.folderLoadToken = 0;
   }
 }
 
@@ -1350,6 +1595,7 @@ function renderBreadcrumbs(currentFolderId) {
     courseRootLink.addEventListener("click", (e) => {
       e.preventDefault();
       AppState.explorerFolderPath = [];
+      setActiveCategoryUI("all");
       fetchFolderItems(courseRootConfig.folderId, courseDetails.course.name);
     });
     nav.appendChild(courseRootLink);
@@ -1392,9 +1638,10 @@ function addBreadcrumbSeparator(parent) {
 // --------------------------------------------------
 function checkHomeworksTabVisibility(items) {
   const homeworkTab = document.getElementById("homeworkFilterTab");
+  if (!homeworkTab) return;
   
-  // Identify if a "حلول الواجبات والأسئلة" folder exists
-  const hwFolder = items.find(item => item.name.trim() === "حلول الواجبات والأسئلة" && item.mimeType === "application/vnd.google-apps.folder");
+  // Identify if a "حلول الواجبات والأسئلة" folder exists (مطابقة بالكلمات المفتاحية بدل الاسم الحرفي)
+  const hwFolder = items.find(item => item.mimeType === FOLDER_MIME && matchesCategoryText(item.name, "homeworks"));
   
   if (!hwFolder) {
     // Hide homework tab if not present
@@ -1402,190 +1649,279 @@ function checkHomeworksTabVisibility(items) {
     return;
   }
 
-  // Check folder details in mock list or perform check
-  const isDemoMode = AppState.config.demoMode || !AppState.config.googleDriveApiKey || AppState.config.googleDriveApiKey.includes("YourMockApiKey");
-  
-  if (isDemoMode) {
-    const folderFiles = MOCK_DRIVE_DATA[hwFolder.id] || [];
-    if (folderFiles.length > 0) {
-      homeworkTab.style.display = "inline-flex";
-    } else {
+  // نتحقق هل المجلد فيه ملفات: إذا كان فارغاً نخفي التبويب ونخفي المجلد من القائمة
+  const courseCode = AppState.currentCourseCode;
+  listFolder(hwFolder.id)
+    .then(children => {
+      if (AppState.currentCourseCode !== courseCode) return;
+      if (children.length > 0) {
+        homeworkTab.style.display = "inline-flex";
+        return;
+      }
       homeworkTab.style.display = "none";
-    }
-  } else {
-    // If real API mode, fetch its children count dynamically to hide/show
-    const apiKey = AppState.config.googleDriveApiKey;
-    const checkUrl = `https://www.googleapis.com/drive/v3/files?q='${hwFolder.id}'+in+parents+and+trashed=false&fields=files(id)&pageSize=1&key=${apiKey}`;
-    
-    fetch(checkUrl)
-      .then(res => res.json())
-      .then(data => {
-        if (data.files && data.files.length > 0) {
-          homeworkTab.style.display = "inline-flex";
-        } else {
-          homeworkTab.style.display = "none";
-        }
-      })
-      .catch(() => {
-        // Fallback hide
-        homeworkTab.style.display = "none";
-      });
-  }
+      const listContainer = document.getElementById("explorerItemsList");
+      const row = Array.from(listContainer.querySelectorAll(".explorer-row-item"))
+        .find(node => node.dataset.itemId === hwFolder.id);
+      if (row) {
+        row.remove();
+        if (!listContainer.querySelector(".explorer-row-item")) showEmptyState();
+      }
+    })
+    .catch(() => {
+      // Fallback hide
+      homeworkTab.style.display = "none";
+    });
 }
 
 // Apply quick category tabs & search box filters
 function applyFiltersAndSearch() {
-  let filtered = [...AppState.availableCourseFiles];
-  
-  // 1. Hide/remove folders from tab listing if a specific category is active (to show direct files)
-  const isBrowsingRoot = AppState.explorerFolderPath.length === 0;
-  
-  if (AppState.activeCategory !== "all") {
-    // Map category tabs to targets
-    if (AppState.activeCategory === "chapters") {
-      // Find "الشباتر والملخصات" folder contents
-      const targetFolder = AppState.availableCourseFiles.find(item => item.name.trim() === "الشباتر والملخصات");
-      if (targetFolder) {
-        getFolderContentsSync(targetFolder.id);
-        return;
-      } else {
-        filtered = filtered.filter(item => item.name.includes("شابتر") || item.name.includes("ملخص"));
-      }
-    } 
-    else if (AppState.activeCategory === "exams") {
-      const targetFolder = AppState.availableCourseFiles.find(item => item.name.trim() === "نماذج اختبارات");
-      if (targetFolder) {
-        getFolderContentsSync(targetFolder.id);
-        return;
-      } else {
-        filtered = filtered.filter(item => item.name.includes("امتحان") || item.name.includes("نموذج") || item.name.includes("اختبار"));
-      }
-    } 
-    else if (AppState.activeCategory === "homeworks") {
-      const targetFolder = AppState.availableCourseFiles.find(item => item.name.trim() === "حلول الواجبات والأسئلة");
-      if (targetFolder) {
-        getFolderContentsSync(targetFolder.id);
-        return;
-      } else {
-        filtered = filtered.filter(item => item.name.includes("واجب") || item.name.includes("حل"));
-      }
-    } 
-    else if (AppState.activeCategory === "book") {
-      // Books are root files with size > 15MB or containing "كتاب"
-      filtered = filtered.filter(item => item.mimeType !== "application/vnd.google-apps.folder" && (item.name.includes("كتاب") || item.name.includes("مرجع") || (item.size && item.size > 15 * 1024 * 1024)));
-    }
-  }
+  if (!AppState.currentCourseCode) return;
 
-  // 2. Apply Text search
+  // أثناء تحميل مجلد لا نستبدل شاشة التحميل بقائمة قديمة
+  if (AppState.folderLoadToken !== 0 && !AppState.searchQuery && AppState.activeCategory === "all") return;
+
+  const token = beginRender();
+
+  // 1) بحث داخل ملفات المساق كلها
   if (AppState.searchQuery) {
-    filtered = filtered.filter(item => item.name.toLowerCase().includes(AppState.searchQuery));
+    runCourseSearch(token);
+    return;
   }
 
-  renderExplorerItems(filtered);
+  // 2) "الكل": محتوى المجلد الحالي كما هو
+  if (AppState.activeCategory === "all") {
+    renderExplorerItems([...AppState.availableCourseFiles]);
+    return;
+  }
+
+  // 3) فلتر (شباتر / نماذج / واجبات / كتاب): عرض محتوى المجلد المطابق
+  showCategoryView(AppState.activeCategory, token);
 }
 
-// Redirect folder contents loading silently when tab filters are selected
-function getFolderContentsSync(subFolderId) {
-  const isDemo = AppState.config.demoMode || !AppState.config.googleDriveApiKey || AppState.config.googleDriveApiKey.includes("YourMockApiKey");
-  
-  if (isDemo) {
-    let subItems = MOCK_DRIVE_DATA[subFolderId] || [];
-    if (AppState.searchQuery) {
-      subItems = subItems.filter(item => item.name.toLowerCase().includes(AppState.searchQuery));
-    }
-    renderExplorerItems(subItems);
-  } else {
-    const apiKey = AppState.config.googleDriveApiKey;
-    const url = `https://www.googleapis.com/drive/v3/files?q='${subFolderId}'+in+parents+and+trashed=false&fields=files(id,name,mimeType,size,modifiedTime)&orderBy=name&key=${apiKey}`;
-    
-    fetch(url)
-      .then(res => res.json())
-      .then(data => {
-        let subItems = data.files || [];
-        if (AppState.searchQuery) {
-          subItems = subItems.filter(item => item.name.toLowerCase().includes(AppState.searchQuery));
-        }
-        renderExplorerItems(subItems);
-      })
-      .catch(() => {
-        renderExplorerItems([]);
-      });
+// فلتر الفئة: يعرض "محتوى" المجلد المطابق للكلمات المفتاحية (وليس اسم المجلد نفسه)
+async function showCategoryView(category, token) {
+  const courseCode = AppState.currentCourseCode;
+  const courseConfig = getCourseConfig(courseCode);
+  const rootId = String((courseConfig && courseConfig.folderId) || "").trim();
+  if (!rootId) {
+    showEmptyState();
+    return;
   }
+
+  showLoadingInExplorer();
+
+  try {
+    const rootItems = await listFolder(rootId);
+    if (isStaleRender(token)) return;
+
+    const matchedFolders = rootItems.filter(item => item.mimeType === FOLDER_MIME && matchesCategoryText(item.name, category));
+    const rootFiles = rootItems.filter(item => item.mimeType !== FOLDER_MIME && matchesCategoryItem(item, category));
+
+    // مجلد واحد مطابق فقط: ندخل إليه كأننا فتحناه (مع مسار الرجوع)
+    if (matchedFolders.length === 1 && rootFiles.length === 0) {
+      const folder = matchedFolders[0];
+      AppState.explorerFolderPath = [{ id: folder.id, name: folder.name }];
+      fetchFolderItems(folder.id, folder.name);
+      updateBackButtonVisibility();
+      return;
+    }
+
+    // عدة مجلدات و/أو ملفات مطابقة: نعرضها معاً مع مسار كل عنصر
+    if (matchedFolders.length > 0 || rootFiles.length > 0) {
+      const merged = rootFiles.map(item => ({ ...item }));
+      const lists = await Promise.all(matchedFolders.map(async folder => {
+        const children = await listFolder(folder.id);
+        return children.map(child => ({ ...child, _path: [{ id: folder.id, name: folder.name }] }));
+      }));
+      if (isStaleRender(token)) return;
+      lists.forEach(list => merged.push(...list));
+
+      AppState.explorerFolderPath = [];
+      AppState.currentFolderId = rootId;
+      renderBreadcrumbs(rootId);
+      renderExplorerItems(merged, { showPath: true, categoryView: true });
+      updateBackButtonVisibility();
+      return;
+    }
+
+    // لا يوجد شيء في الجذر: نبحث في كل مجلدات المساق (مثلاً داخل "نظري"/"عملي")
+    runCategoryIndexView(category, token);
+  } catch (error) {
+    if (isStaleRender(token)) return;
+    console.error("API error fetching Google Drive files:", error);
+    renderErrorState("فشل جلب الملفات   ", " تحقق من الاتصال بالإنترنت.");
+  }
+}
+
+function runCategoryIndexView(category, token) {
+  const courseCode = AppState.currentCourseCode;
+
+  const render = (index) => {
+    const stale = isStaleRender(token) || AppState.currentCourseCode !== courseCode;
+    if (stale || index.done) index.listeners.delete(render);
+    if (stale) return;
+
+    const results = index.items
+      .filter(item => item.mimeType !== FOLDER_MIME && matchesCategoryPath(item, category))
+      .slice(0, 300);
+
+    if (index.done && results.length === 0 && index.items.length === 0 && index.lastError) {
+      renderErrorState("فشل جلب الملفات   ", " تحقق من الاتصال بالإنترنت.");
+      return;
+    }
+
+    renderExplorerItems(results, {
+      showPath: true,
+      indexView: true,
+      loading: !index.done,
+      loadingText: `جاري البحث في مجلدات المساق ... (تم فحص ${index.scanned} مجلد)`,
+      emptyTitle: "لا توجد ملفات في هذا القسم",
+      emptySubtitle: "لم نجد ملفات مطابقة لهذا الفلتر داخل المساق."
+    });
+  };
+
+  render(getCourseIndex(courseCode, render));
+}
+
+// بحث داخل ملفات المساق الحالي فقط (يشمل المجلدات الفرعية) ويعرض مسار كل نتيجة
+function runCourseSearch(token) {
+  const courseCode = AppState.currentCourseCode;
+  const query = AppState.searchQuery;
+  const category = AppState.activeCategory;
+  const words = normalizeArabicText(query).split(/\s+/).filter(Boolean);
+
+  const nameHit = (item) => {
+    const name = normalizeArabicText(item.name);
+    return words.every(word => name.includes(word)) ? 0 : 1;
+  };
+
+  const render = (index) => {
+    const stale = isStaleRender(token) || AppState.searchQuery !== query || AppState.currentCourseCode !== courseCode;
+    if (stale || index.done) index.listeners.delete(render);
+    if (stale) return;
+
+    let results = index.items.filter(item => matchesSearchWords(item, words));
+    if (category !== "all") {
+      results = results.filter(item => matchesCategoryPath(item, category));
+    }
+    results.sort((a, b) => {
+      const byName = nameHit(a) - nameHit(b);
+      if (byName !== 0) return byName;
+      const folderA = a.mimeType === FOLDER_MIME ? 0 : 1;
+      const folderB = b.mimeType === FOLDER_MIME ? 0 : 1;
+      if (folderA !== folderB) return folderA - folderB;
+      return a.name.localeCompare(b.name, "ar");
+    });
+    results = results.slice(0, 300);
+
+    if (index.done && results.length === 0 && index.items.length === 0 && index.lastError) {
+      renderErrorState("فشل البحث في ملفات المساق", " تحقق من الاتصال بالإنترنت.");
+      return;
+    }
+
+    renderExplorerItems(results, {
+      showPath: true,
+      indexView: true,
+      preserveOrder: true,
+      loading: !index.done,
+      loadingText: `جاري البحث في ملفات المساق ... (تم فحص ${index.scanned} مجلد)`,
+      emptyTitle: "لا توجد نتائج مطابقة",
+      emptySubtitle: "جرّب كلمات أخرى، أو غيّر الفلتر المحدد."
+    });
+  };
+
+  render(getCourseIndex(courseCode, render));
 }
 
 // --------------------------------------------------
 // (بناء عناصر مستعرض التخزين السحابي)
 // --------------------------------------------------
-function renderExplorerItems(items) {
+function renderExplorerItems(items, options = {}) {
   const listContainer = document.getElementById("explorerItemsList");
   listContainer.innerHTML = "";
 
   // Dynamic Homework filter tab checker (only check at root course folder)
-  if (AppState.explorerFolderPath.length === 0 && AppState.activeCategory === "all") {
+  if (AppState.explorerFolderPath.length === 0 && AppState.activeCategory === "all" && !options.indexView && !options.categoryView) {
     checkHomeworksTabVisibility(items);
   }
 
-  // Filter out empty "حلول الواجبات والأسئلة" folder dynamically from root list layout
-  let renderList = [...items];
-  if (AppState.explorerFolderPath.length === 0) {
-    const hwFolder = renderList.find(item => item.name.trim() === "حلول الواجبات والأسئلة" && item.mimeType === "application/vnd.google-apps.folder");
-    
-    if (hwFolder) {
-      const isDemo = AppState.config.demoMode || !AppState.config.googleDriveApiKey || AppState.config.googleDriveApiKey.includes("YourMockApiKey");
-      
-      if (isDemo) {
-        const folderFiles = MOCK_DRIVE_DATA[hwFolder.id] || [];
-        if (folderFiles.length === 0) {
-          renderList = renderList.filter(item => item.id !== hwFolder.id);
-        }
-      } else {
-        // If the homework filter tab check hid it, hide it here too
-        const homeworkTab = document.getElementById("homeworkFilterTab");
-        if (homeworkTab.style.display === "none") {
-          renderList = renderList.filter(item => item.id !== hwFolder.id);
-        }
-      }
-    }
-  }
+  const renderList = [...items];
 
   if (renderList.length === 0) {
-    showEmptyState();
+    if (options.loading) {
+      showLoadingInExplorer(options.loadingText);
+      return;
+    }
+    showEmptyState(options.emptyTitle, options.emptySubtitle);
     return;
   }
 
   // Sort: folders first, then files
-  renderList.sort((a, b) => {
-    const isFolderA = a.mimeType === "application/vnd.google-apps.folder";
-    const isFolderB = b.mimeType === "application/vnd.google-apps.folder";
-    if (isFolderA && !isFolderB) return -1;
-    if (!isFolderA && isFolderB) return 1;
-    return a.name.localeCompare(b.name, "ar");
-  });
+  if (!options.preserveOrder) {
+    renderList.sort((a, b) => {
+      const isFolderA = a.mimeType === FOLDER_MIME;
+      const isFolderB = b.mimeType === FOLDER_MIME;
+      if (isFolderA && !isFolderB) return -1;
+      if (!isFolderA && isFolderB) return 1;
+      return a.name.localeCompare(b.name, "ar");
+    });
+  }
+
+  const demo = isDemoMode();
 
   renderList.forEach(item => {
-    const isFolder = item.mimeType === "application/vnd.google-apps.folder";
+    const isFolder = item.mimeType === FOLDER_MIME;
     const fileMeta = getFileMetadata(item.name, item.mimeType);
     
     const row = document.createElement("div");
     row.className = "explorer-row-item";
+    row.dataset.itemId = item.id;
     
     if (isFolder) {
       row.className += " clickable-folder";
       row.addEventListener("click", () => {
-        AppState.explorerFolderPath.push({ id: item.id, name: item.name });
+        if (Array.isArray(item._path)) {
+          // عنصر جاء من نتيجة بحث/فلتر: نبني المسار الكامل له
+          AppState.explorerFolderPath = item._path.map(node => ({ id: node.id, name: node.name }));
+          AppState.explorerFolderPath.push({ id: item.id, name: item.name });
+        } else {
+          AppState.explorerFolderPath.push({ id: item.id, name: item.name });
+        }
+        if (options.indexView) clearFileSearchInput();
         fetchFolderItems(item.id, item.name);
       });
     }
 
-    // Name column details
+    // Name column details (بدون innerHTML حتى لا تُفسَّر أسماء الملفات كـ HTML)
     const nameCol = document.createElement("div");
     nameCol.className = "col-name";
-    nameCol.innerHTML = `
-      <div class="file-icon-box ${fileMeta.iconClass}">
-        <i class="${fileMeta.icon}"></i>
-      </div>
-      <span class="item-name-text" title="${item.name}">${item.name}</span>
-    `;
+
+    const iconBox = document.createElement("div");
+    iconBox.className = `file-icon-box ${fileMeta.iconClass}`;
+    const iconEl = document.createElement("i");
+    iconEl.className = fileMeta.icon;
+    iconBox.appendChild(iconEl);
+    nameCol.appendChild(iconBox);
+
+    const nameText = document.createElement("span");
+    nameText.className = "item-name-text";
+    nameText.title = item.name;
+    nameText.textContent = item.name;
+
+    const pathLabel = (options.showPath && Array.isArray(item._path)) ? item._path.map(node => node.name).join(" / ") : "";
+    if (pathLabel) {
+      const nameWrap = document.createElement("div");
+      nameWrap.className = "item-name-wrap";
+      nameWrap.appendChild(nameText);
+      const pathEl = document.createElement("span");
+      pathEl.className = "item-path";
+      pathEl.title = pathLabel;
+      pathEl.textContent = pathLabel;
+      nameWrap.appendChild(pathEl);
+      nameCol.appendChild(nameWrap);
+    } else {
+      nameCol.appendChild(nameText);
+    }
 
     // Size column details
     const sizeCol = document.createElement("div");
@@ -1609,11 +1945,7 @@ function renderExplorerItems(items) {
       `;
     } else {
       // File download and preview options
-      const isDemo = AppState.config.demoMode || !AppState.config.googleDriveApiKey || AppState.config.googleDriveApiKey.includes("YourMockApiKey");
-      
-      const downloadUrl = isDemo 
-        ? "#" 
-        : `https://docs.google.com/uc?export=download&id=${item.id}`;
+      const downloadUrl = getDownloadUrl(item);
       
       const previewBtn = document.createElement("button");
       previewBtn.className = "action-circle-btn";
@@ -1629,10 +1961,10 @@ function renderExplorerItems(items) {
       downloadLink.className = "action-circle-btn";
       downloadLink.href = downloadUrl;
       downloadLink.title = "تحميل الملف";
-      if (!isDemo) downloadLink.setAttribute("download", item.name);
+      if (!demo) downloadLink.setAttribute("download", item.name);
       downloadLink.innerHTML = '<i class="fa-solid fa-download"></i>';
       
-      if (isDemo) {
+      if (demo) {
         downloadLink.addEventListener("click", (e) => {
           e.preventDefault();
           e.stopPropagation();
@@ -1654,6 +1986,14 @@ function renderExplorerItems(items) {
     row.appendChild(actionsCol);
     listContainer.appendChild(row);
   });
+
+  // أثناء فحص مجلدات المساق للبحث: سطر يوضح أن النتائج قد تزيد
+  if (options.loading) {
+    const progress = document.createElement("div");
+    progress.className = "search-progress";
+    progress.textContent = options.loadingText || "جاري فحص باقي المجلدات ...";
+    listContainer.appendChild(progress);
+  }
 }
 
 // --------------------------------------------------
@@ -1681,23 +2021,24 @@ function getFileMetadata(name, mimeType) {
 }
 
 function formatBytes(bytes) {
-  if (bytes === undefined || bytes === null || bytes === 0) return "---";
+  const value = Number(bytes);
+  if (!value || value < 0) return "---";
   const k = 1024;
   const dm = 1;
   const sizes = ["بايت", "ك.ب", "م.ب", "ج.ب"];
-  const i = Math.floor(Math.log(bytes) / Math.log(k));
-  return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + " " + sizes[i];
+  const i = Math.min(Math.floor(Math.log(value) / Math.log(k)), sizes.length - 1);
+  return parseFloat((value / Math.pow(k, i)).toFixed(dm)) + " " + sizes[i];
 }
 
 // --------------------------------------------------
 // (عرض شاشات التحميل والأخطاء)
 // --------------------------------------------------
-function showLoadingInExplorer() {
+function showLoadingInExplorer(message = "جاري تحضير الملفات  ...") {
   const listContainer = document.getElementById("explorerItemsList");
   listContainer.innerHTML = `
     <div class="loading-state">
       <div class="spinner"></div>
-      <p>جاري تحضير الملفات  ...</p>
+      <p>${escapeHTML(message)}</p>
     </div>
   `;
 }
@@ -1742,19 +2083,19 @@ function openPreviewModal(fileId, fileName, downloadUrl) {
   modalTitle.textContent = fileName;
   modalDownloadBtn.href = downloadUrl;
   
-  if (AppState.config.demoMode || !AppState.config.googleDriveApiKey || AppState.config.googleDriveApiKey.includes("YourMockApiKey")) {
+  if (isDemoMode()) {
     // Demo Modal display: simulated pdf view
-    modalDownloadBtn.addEventListener("click", (e) => {
+    modalDownloadBtn.onclick = (e) => {
       e.preventDefault();
       alert(`محاكاة تحميل الملف: ${fileName}\n(لتفعيل الروابط الحقيقية، قم بربط حساب جوجل درايف الخاص بك)`);
-    });
+    };
     
     modalBody.innerHTML = `
       <div class="iframe-placeholder" style="background-color: #1a1a24; color: #fff;">
         <i class="fa-solid fa-file-pdf" style="font-size: 4rem; color: #e74c3c; margin-bottom: 12px;"></i>
         <h4 style="font-size: 1.2rem; font-weight: 700;">معاينة تجريبية للمستند</h4>
         <p style="font-size: 0.9rem; opacity: 0.8; max-width: 500px; text-align: center; margin: 0 16px;">
-          لقد قمت بفتح معاينة الملف: <strong style="color: var(--accent-primary);">${fileName}</strong>.
+          لقد قمت بفتح معاينة الملف: <strong style="color: var(--accent-primary);">${escapeHTML(fileName)}</strong>.
           <br>
           في الوضع الحقيقي، سيتم فتح محتويات الملف مباشرة من Google Drive لقراءته فوراً دون مغادرة الموقع.
         </p>
@@ -1762,7 +2103,8 @@ function openPreviewModal(fileId, fileName, downloadUrl) {
     `;
   } else {
     // Real API Model: embed direct drive preview iframe
-    const drivePreviewUrl = `https://drive.google.com/file/d/${fileId}/preview`;
+    modalDownloadBtn.onclick = null;
+    const drivePreviewUrl = `https://drive.google.com/file/d/${encodeURIComponent(fileId)}/preview`;
     modalBody.innerHTML = `
       <iframe src="${drivePreviewUrl}" class="modal-iframe" allow="autoplay" loading="lazy"></iframe>
     `;
