@@ -354,9 +354,9 @@ function goToCourseRoot() {
 // --------------------------------------------------
 // (تسريع التحميل + تتبع الأحداث)
 // --------------------------------------------------
-// نبدأ تحميل ملفات الإعدادات فوراً وبالتوازي، بدل انتظار DOMContentLoaded ثم التحميل المتتابع
-const configRequest = fetch("config.json", { cache: "no-cache" }).catch(error => ({ __error: error }));
-const siteDataRequest = fetch("site-data.json", { cache: "no-cache" }).catch(error => ({ __error: error }));
+// نبدأ تحميل ملفات الإعدادات فوراً وبالتوازي (وبدأ تحميلها مسبقاً من index.html عبر preload)
+const configRequest = fetch("config.json").catch(error => ({ __error: error }));
+const siteDataRequest = fetch("site-data.json").catch(error => ({ __error: error }));
 
 function debounce(fn, wait = 120) {
   let timer = null;
@@ -364,14 +364,6 @@ function debounce(fn, wait = 120) {
     clearTimeout(timer);
     timer = setTimeout(() => fn(...args), wait);
   };
-}
-
-function scheduleIdle(fn) {
-  if ("requestIdleCallback" in window) {
-    window.requestIdleCallback(fn, { timeout: 1500 });
-  } else {
-    setTimeout(fn, 200);
-  }
 }
 
 // أحداث Microsoft Clarity (لا نرسل أسماء الملفات ولا نصوص البحث)
@@ -390,6 +382,7 @@ function trackTag(key, value) {
 // الصفحات المخفية تُبنى مرة واحدة: بعد ظهور الصفحة الأولى، أو فوراً عند فتحها
 let dashboardRendered = false;
 let facultyRendered = false;
+let facultyRenderToken = 0;
 
 function ensureDashboardRendered() {
   if (dashboardRendered) return;
@@ -485,12 +478,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   // Initial Router Check
   handleNavigationFromHash();
 
-  // الصفحات المخفية (الخطة الدراسية + الدكاترة) تُبنى بعد ظهور الصفحة الأولى
-  // (أو فوراً عند فتحها)، لتسريع أول عرض.
-  scheduleIdle(() => {
-    ensureDashboardRendered();
-    ensureFacultyRendered();
-  });
+  // الصفحات المخفية (الخطة الدراسية + الدكاترة) تُبنى عند أول فتح لها فقط (داخل navigateToView)
+  // حتى لا تزيد عمل المتصفح أثناء تحميل الصفحة الرئيسية.
 });
 
 // --------------------------------------------------
@@ -732,7 +721,21 @@ function renderFacultyContacts(query = "") {
     grid.appendChild(empty);
     return;
   }
-  entries.forEach(entry => grid.appendChild(createFacultyCard(entry)));
+  // نرسم البطاقات على دفعات صغيرة حتى لا يتجمد المتصفح (123 بطاقة دفعة واحدة)
+  const token = ++facultyRenderToken;
+  const CHUNK = 24;
+  let index = 0;
+  const renderChunk = () => {
+    if (token !== facultyRenderToken) return; // بحث/عرض أحدث ألغى هذه الدفعات
+    const fragment = document.createDocumentFragment();
+    const end = Math.min(index + CHUNK, entries.length);
+    for (; index < end; index += 1) fragment.appendChild(createFacultyCard(entries[index]));
+    grid.appendChild(fragment);
+    if (index < entries.length) {
+      (window.requestAnimationFrame || setTimeout)(renderChunk);
+    }
+  };
+  renderChunk();
 }
 
 function setupFacultySearch() {
@@ -1095,8 +1098,10 @@ function navigateToView(viewName, options = {}) {
   updateExplorerDisplay();
   updateBackButtonVisibility();
   
-  // Scroll to top of viewport
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  // Scroll to top of viewport (فقط لو الصفحة ليست بالأعلى أصلاً: الاستدعاء كان يجبر المتصفح على حساب التخطيط عند أول فتح)
+  if (window.pageYOffset > 0) {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
 }
 
 function handleNavigationFromHash() {
