@@ -1,3 +1,66 @@
+/* ===== الخطوط (محلية): Cairo للعربي + Outfit للنصوص التقنية ===== */
+@font-face{font-family:'Cairo';font-style:normal;font-display:swap;font-weight:200 1000;src:url('assets/fonts/cairo-arabic.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:'Cairo';font-style:normal;font-display:swap;font-weight:200 1000;src:url('assets/fonts/cairo-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Outfit';font-style:normal;font-display:swap;font-weight:100 900;src:url('assets/fonts/outfit-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* ===== Font Awesome 6.4.0 (Free) - نسخة محلية مصغّرة بالأيقونات المستخدمة فقط ===== */
+@font-face{font-family:'Font Awesome 6 Free';font-style:normal;font-weight:900;font-display:swap;src:url('assets/fonts/fa-solid-subset.woff2') format('woff2')}
+@font-face{font-family:'Font Awesome 6 Free';font-style:normal;font-weight:400;font-display:swap;src:url('assets/fonts/fa-regular-subset.woff2') format('woff2')}
+@font-face{font-family:'Font Awesome 6 Brands';font-style:normal;font-weight:400;font-display:swap;src:url('assets/fonts/fa-brands-subset.woff2') format('woff2')}
+.fa,.fa-solid,.fa-regular,.fa-brands,.fas,.far,.fab{-moz-osx-font-smoothing:grayscale;-webkit-font-smoothing:antialiased;display:var(--fa-display,inline-block);font-style:normal;font-variant:normal;line-height:1;text-rendering:auto}
+.fas,.fa-solid,.far,.fa-regular{font-family:'Font Awesome 6 Free'}
+.fab,.fa-brands{font-family:'Font Awesome 6 Brands'}
+.fas,.fa-solid{font-weight:900}
+.far,.fa-regular{font-weight:400}
+.fab,.fa-brands{font-weight:400}
+.fa-arrow-left::before{content:"\f060"}
+.fa-arrow-left-long::before{content:"\f177"}
+.fa-award::before{content:"\f559"}
+.fa-ban::before{content:"\f05e"}
+.fa-bars::before{content:"\f0c9"}
+.fa-book::before{content:"\f02d"}
+.fa-book-open::before{content:"\f518"}
+.fa-building-columns::before{content:"\f19c"}
+.fa-bullhorn::before{content:"\f0a1"}
+.fa-calendar-day::before{content:"\f783"}
+.fa-check::before{content:"\f00c"}
+.fa-check-circle::before{content:"\f058"}
+.fa-chevron-down::before{content:"\f078"}
+.fa-chevron-left::before{content:"\f053"}
+.fa-chevron-right::before{content:"\f054"}
+.fa-circle-exclamation::before{content:"\f06a"}
+.fa-circle-nodes::before{content:"\e4e2"}
+.fa-clock::before{content:"\f017"}
+.fa-copy::before{content:"\f0c5"}
+.fa-credit-card::before{content:"\f09d"}
+.fa-download::before{content:"\f019"}
+.fa-eye::before{content:"\f06e"}
+.fa-file-lines::before{content:"\f15c"}
+.fa-file-pdf::before{content:"\f1c1"}
+.fa-file-powerpoint::before{content:"\f1c4"}
+.fa-file-signature::before{content:"\f573"}
+.fa-file-word::before{content:"\f1c2"}
+.fa-folder::before{content:"\f07b"}
+.fa-folder-open::before{content:"\f07c"}
+.fa-graduation-cap::before{content:"\f19d"}
+.fa-house::before{content:"\f015"}
+.fa-laptop-code::before{content:"\f5fc"}
+.fa-lightbulb::before{content:"\f0eb"}
+.fa-lock::before{content:"\f023"}
+.fa-magnifying-glass::before{content:"\f002"}
+.fa-microchip::before{content:"\f2db"}
+.fa-moon::before{content:"\f186"}
+.fa-phone::before{content:"\f095"}
+.fa-rotate-right::before{content:"\f2f9"}
+.fa-square-check::before{content:"\f14a"}
+.fa-sun::before{content:"\f185"}
+.fa-telegram::before{content:"\f2c6"}
+.fa-triangle-exclamation::before{content:"\f071"}
+.fa-user-pen::before{content:"\f4ff"}
+.fa-user-tie::before{content:"\f508"}
+.fa-whatsapp::before{content:"\f232"}
+.fa-xmark::before{content:"\f00d"}
+
 :root {
   /* Fonts */
   --font-arabic: 'Cairo', sans-serif;
@@ -804,7 +867,7 @@ body.light-theme .theme-toggle-btn i {
 .home-hero-banner {
   border-radius: var(--radius-lg);
   padding: 32px;
-  background-image: linear-gradient(180deg, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.75)), url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=80');
+  background-image: linear-gradient(180deg, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.75)), url('assets/img/hero-1400.webp');
   background-size: cover;
   background-position: center;
   color: #fff;
@@ -2673,4 +2736,15 @@ a.detail-value:hover {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ===== إضافات: صورة الواجهة الأخف للموبايل + صفوف الملفات القابلة للنقر ===== */
+@media (max-width: 768px) {
+  .home-hero-banner {
+    background-image: linear-gradient(180deg, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.75)), url('assets/img/hero-800.webp');
+  }
+}
+
+.explorer-row-item.clickable-file {
+  cursor: pointer;
 }

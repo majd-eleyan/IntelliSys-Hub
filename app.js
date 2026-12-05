@@ -351,6 +351,60 @@ function goToCourseRoot() {
   updateBackButtonVisibility();
 }
 
+// --------------------------------------------------
+// (تسريع التحميل + تتبع الأحداث)
+// --------------------------------------------------
+// نبدأ تحميل ملفات الإعدادات فوراً وبالتوازي، بدل انتظار DOMContentLoaded ثم التحميل المتتابع
+const configRequest = fetch("config.json", { cache: "no-cache" }).catch(error => ({ __error: error }));
+const siteDataRequest = fetch("site-data.json", { cache: "no-cache" }).catch(error => ({ __error: error }));
+
+function debounce(fn, wait = 120) {
+  let timer = null;
+  return (...args) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn(...args), wait);
+  };
+}
+
+function scheduleIdle(fn) {
+  if ("requestIdleCallback" in window) {
+    window.requestIdleCallback(fn, { timeout: 1500 });
+  } else {
+    setTimeout(fn, 200);
+  }
+}
+
+// أحداث Microsoft Clarity (لا نرسل أسماء الملفات ولا نصوص البحث)
+function trackEvent(name) {
+  try {
+    if (typeof window.clarity === "function") window.clarity("event", name);
+  } catch (error) { /* التتبع اختياري */ }
+}
+
+function trackTag(key, value) {
+  try {
+    if (typeof window.clarity === "function") window.clarity("set", key, String(value));
+  } catch (error) { /* التتبع اختياري */ }
+}
+
+// الصفحات المخفية تُبنى مرة واحدة: بعد ظهور الصفحة الأولى، أو فوراً عند فتحها
+let dashboardRendered = false;
+let facultyRendered = false;
+
+function ensureDashboardRendered() {
+  if (dashboardRendered) return;
+  dashboardRendered = true;
+  renderDashboard();
+}
+
+function ensureFacultyRendered() {
+  if (facultyRendered) return;
+  const input = document.getElementById("facultySearchInput");
+  renderFacultyContacts(input ? input.value : "");
+}
+
+const renderHomeCoursesDebounced = debounce(() => renderHomeCoursesList(), 120);
+
 const AppState = {
   config: null,
   activeView: "home",
@@ -379,7 +433,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   setupHeaderScrollBehavior();
   
   try {
-    const response = await fetch("config.json");
+    const response = await configRequest;
+    if (response.__error) throw response.__error;
     if (!response.ok) throw new Error("Failed to load config.json");
     AppState.config = await response.json();
   } catch (error) {
@@ -405,7 +460,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   // Load editable public state exported from admin.html
   try {
-    const siteDataResponse = await fetch("site-data.json", { cache: "no-store" });
+    const siteDataResponse = await siteDataRequest;
+    if (siteDataResponse.__error) throw siteDataResponse.__error;
     if (siteDataResponse.ok) {
       AppState.siteData = await siteDataResponse.json();
       AppState.config = {
@@ -422,16 +478,19 @@ document.addEventListener("DOMContentLoaded", async () => {
   // Populate active courses dropdown in toolbar
   populateCoursesDropdown();
   setupFacultySearch();
-  renderFacultyContacts();
 
-  // Render Dashboard
-  renderDashboard();
-
-  // Prepare home page and explorer interactions
+  // Prepare home page and explorer interactions (الصفحة الرئيسية أولاً)
   setupHomePageActions();
 
   // Initial Router Check
   handleNavigationFromHash();
+
+  // الصفحات المخفية (الخطة الدراسية + الدكاترة) تُبنى بعد ظهور الصفحة الأولى
+  // (أو فوراً عند فتحها)، لتسريع أول عرض.
+  scheduleIdle(() => {
+    ensureDashboardRendered();
+    ensureFacultyRendered();
+  });
 });
 
 // --------------------------------------------------
@@ -514,7 +573,7 @@ function setupGlobalSearch() {
     // If in home, apply course search
     else if (AppState.activeView === "home") {
       document.getElementById("homeSearchInput").value = query;
-      renderHomeCoursesList();
+      renderHomeCoursesDebounced();
     }
   });
 
@@ -655,6 +714,7 @@ function renderFacultySuggestions(query) {
 }
 
 function renderFacultyContacts(query = "") {
+  facultyRendered = true;
   const grid = document.getElementById("facultyGrid");
   const count = document.getElementById("facultyResultsCount");
   if (!grid) return;
@@ -679,11 +739,19 @@ function setupFacultySearch() {
   const input = document.getElementById("facultySearchInput");
   const clearButton = document.getElementById("clearFacultySearchBtn");
   if (!input || !clearButton) return;
+  let facultySearchTracked = false;
+  const renderFacultyDebounced = debounce(query => {
+    renderFacultySuggestions(query);
+    renderFacultyContacts(query);
+  }, 120);
   input.addEventListener("input", event => {
     const query = event.target.value;
     clearButton.style.display = query.trim() ? "flex" : "none";
-    renderFacultySuggestions(query);
-    renderFacultyContacts(query);
+    if (!facultySearchTracked) {
+      facultySearchTracked = true;
+      trackEvent("contacts_search");
+    }
+    renderFacultyDebounced(query);
   });
   clearButton.addEventListener("click", () => {
     input.value = "";
@@ -727,7 +795,7 @@ function setupHeaderScrollBehavior() {
     scrollTimeout = setTimeout(() => {
       header.classList.remove("compact");
     }, 2000);
-  });
+  }, { passive: true });
 }
 
 function toggleTheme() {
@@ -888,6 +956,7 @@ function setupEventListeners() {
     tab.addEventListener("click", () => {
       const previousCategory = AppState.activeCategory;
       setActiveCategoryUI(tab.getAttribute("data-type"));
+      if (AppState.activeCategory !== "all") trackEvent("filter_" + AppState.activeCategory);
 
       // "الكل" بعد ما كنا داخل فلتر (مجلد) = العودة لجذر المساق
       if (AppState.activeCategory === "all" && previousCategory !== "all" && !AppState.searchQuery && AppState.currentCourseCode) {
@@ -982,6 +1051,11 @@ function setupEventListeners() {
 
 function navigateToView(viewName, options = {}) {
   AppState.activeView = viewName;
+
+  // بناء الصفحات المؤجلة عند فتحها لأول مرة + تتبع الصفحة
+  if (viewName === "dashboard") ensureDashboardRendered();
+  if (viewName === "faculty") ensureFacultyRendered();
+  trackEvent("view_" + viewName);
 
   if (viewName === "explorer" && options.clearCourse !== false) {
     AppState.currentCourseCode = null;
@@ -1255,7 +1329,7 @@ function setupHomePageActions() {
   const quickButtons = document.querySelectorAll(".quick-link-btn");
 
   if (homeSearchInput) {
-    homeSearchInput.addEventListener("input", () => renderHomeCoursesList());
+    homeSearchInput.addEventListener("input", () => renderHomeCoursesDebounced());
   }
   if (homeSortSelect) {
     homeSortSelect.addEventListener("change", () => renderHomeCoursesList());
@@ -1464,6 +1538,9 @@ function loadCourseInExplorer(courseCode) {
   AppState.availableCourseFiles = [];
   setActiveCategoryUI("all");  // يرجع الفلتر المظلل إلى "الكل" عند تغيير المساق
   clearFileSearchInput();      // ويمسح نص البحث القديم
+  AppState.searchTracked = false;
+  trackEvent("open_course");
+  trackTag("course", courseCode);
 
   // Set dropdown to selected course
   const courseDropdown = document.getElementById("courseSelectDropdown");
@@ -1785,6 +1862,10 @@ function runCategoryIndexView(category, token) {
 
 // بحث داخل ملفات المساق الحالي فقط (يشمل المجلدات الفرعية) ويعرض مسار كل نتيجة
 function runCourseSearch(token) {
+  if (!AppState.searchTracked) {
+    AppState.searchTracked = true;
+    trackEvent("course_search");
+  }
   const courseCode = AppState.currentCourseCode;
   const query = AppState.searchQuery;
   const category = AppState.activeCategory;
@@ -1876,7 +1957,19 @@ function renderExplorerItems(items, options = {}) {
     const row = document.createElement("div");
     row.className = "explorer-row-item";
     row.dataset.itemId = item.id;
-    
+    const downloadUrl = isFolder ? null : getDownloadUrl(item);
+
+    if (!isFolder) {
+      // الضغط على الملف نفسه يفتح المعاينة (كان الضغط على الاسم لا يفعل شيئاً)
+      row.className += " clickable-file";
+      row.tabIndex = 0;
+      row.setAttribute("role", "button");
+      row.addEventListener("click", () => openPreviewModal(item.id, item.name, downloadUrl));
+      row.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && e.target === row) openPreviewModal(item.id, item.name, downloadUrl);
+      });
+    }
+
     if (isFolder) {
       row.className += " clickable-folder";
       row.addEventListener("click", () => {
@@ -1945,7 +2038,6 @@ function renderExplorerItems(items, options = {}) {
       `;
     } else {
       // File download and preview options
-      const downloadUrl = getDownloadUrl(item);
       
       const previewBtn = document.createElement("button");
       previewBtn.className = "action-circle-btn";
@@ -1973,6 +2065,7 @@ function renderExplorerItems(items, options = {}) {
       } else {
         downloadLink.addEventListener("click", (e) => {
           e.stopPropagation(); // Avoid bubbling trigger row
+          trackEvent("download_file");
         });
       }
 
@@ -2080,6 +2173,7 @@ function openPreviewModal(fileId, fileName, downloadUrl) {
   const modalDownloadBtn = document.getElementById("modalDownloadBtn");
   const modalBody = document.getElementById("modalBody");
 
+  trackEvent("preview_file");
   modalTitle.textContent = fileName;
   modalDownloadBtn.href = downloadUrl;
   
